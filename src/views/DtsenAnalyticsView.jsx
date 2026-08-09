@@ -80,42 +80,80 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
     }
   };
 
-  // Load data directly from Database with full pagination
+  // Load data from Database — safe parallel fetch with count validation
   const loadFromSupabase = async (targetMode = mode) => {
     const tableName = targetMode === 'household' ? 'dtsen_keluarga' : 'dtsen_individu';
     const modeLabel = targetMode === 'household' ? 'Data Keluarga (KK)' : 'Data Individu (NIK)';
+    // Supabase returns max 1000 rows per request — do NOT exceed this
+    const PAGE_SIZE = 1000;
+    // Fire this many requests in parallel per wave
+    const CONCURRENCY = 10;
+
     setLoading(true);
-    setLoadingProgress(`📡 Memeriksa total data di Database (${modeLabel})...`);
-    
+    setLoadingProgress(`📡 Memeriksa jumlah data di Database (${modeLabel})...`);
+
     try {
-      // 1. Get exact total count first
+      // 1. Get exact row count
       const { count, error: countError } = await supabase
         .from(tableName)
         .select('*', { count: 'exact', head: true });
 
       if (countError) throw countError;
+      if (!count || count === 0) return false;
 
-      if (!count || count === 0) {
-        return false; // Table empty, allow fallback to local CSV
+      // 2. Build all non-overlapping page ranges
+      const pages = [];
+      for (let offset = 0; offset < count; offset += PAGE_SIZE) {
+        pages.push(offset);
       }
 
-      // 2. Paginate fetch all rows in 1,000 row chunks
-      const PAGE_SIZE = 1000;
-      let allRows = [];
+      // 3. Fetch pages in parallel waves of CONCURRENCY
+      //    Each range() targets a fixed, non-overlapping slice → safe for parallel
+      const allPages = new Array(pages.length);
+      let fetched = 0;
 
-      for (let offset = 0; offset < count; offset += PAGE_SIZE) {
-        const currentCount = allRows.length;
-        setLoadingProgress(`📡 Memuat data dari Database... ${currentCount.toLocaleString('id-ID')} / ${count.toLocaleString('id-ID')} baris`);
+      for (let w = 0; w < pages.length; w += CONCURRENCY) {
+        const wave = pages.slice(w, w + CONCURRENCY);
 
-        const { data: pageData, error: pageError } = await supabase
-          .from(tableName)
-          .select('*')
-          .range(offset, offset + PAGE_SIZE - 1);
+        setLoadingProgress(
+          `📡 Memuat data dari Database... ${fetched.toLocaleString('id-ID')} / ${count.toLocaleString('id-ID')} baris`
+        );
 
-        if (pageError) throw pageError;
-        if (!pageData || pageData.length === 0) break;
+        const results = await Promise.all(
+          wave.map((offset, idx) =>
+            supabase
+              .from(tableName)
+              .select('*')
+              .range(offset, offset + PAGE_SIZE - 1)
+              .then(res => ({ idx: w + idx, ...res }))
+          )
+        );
 
-        allRows = allRows.concat(pageData);
+        for (const { idx, data: pageData, error: pageError } of results) {
+          if (pageError) throw pageError;
+          allPages[idx] = pageData || [];
+          fetched += (pageData?.length || 0);
+        }
+      }
+
+      // 4. Concatenate in offset order to preserve row sequence
+      const allRows = allPages.flat();
+
+      // 5. Validate: final count must match DB count
+      if (allRows.length !== count) {
+        console.warn(`⚠️ Count mismatch: DB=${count}, fetched=${allRows.length}. Retrying sequentially...`);
+        // Fallback: sequential re-fetch to guarantee correctness
+        const safeRows = [];
+        let offset = 0;
+        while (offset < count) {
+          const { data, error } = await supabase.from(tableName).select('*').range(offset, offset + PAGE_SIZE - 1);
+          if (error) throw error;
+          if (!data || data.length === 0) break;
+          safeRows.push(...data);
+          offset += data.length;
+        }
+        allRows.length = 0;
+        allRows.push(...safeRows);
       }
 
       const dataset = {
@@ -143,7 +181,9 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
     }
   };
 
+
   // Initial load: try Supabase DB first, fallback to CSV if DB is empty
+
   useEffect(() => {
     const initLoad = async () => {
       const loadedFromDb = await loadFromSupabase(mode);
