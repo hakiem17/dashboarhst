@@ -235,10 +235,11 @@ export function aggregateHouseholdData(rows) {
   if (!rows || rows.length === 0) return null;
 
   const totalKK = rows.length;
-  let desilCounts = { 'Desil 1': 0, 'Desil 2': 0, 'Desil 3': 0, 'Desil 4': 0, 'Desil 5+': 0 };
+  let desilCounts = { 'Desil 1': 0, 'Desil 2': 0, 'Desil 3': 0, 'Desil 4': 0, 'Desil 5': 0, 'Desil 6+': 0 };
   let pbiCounts = { 'PBI APBN (Nasional)': 0, 'PBI APBD (Pemda)': 0, 'PBI APBN & APBD': 0, 'Bukan PBI': 0 };
   
   let kecamatanMap = {};
+  let desaMap = {};
   let waterSourceMap = {};
   let floorTypeMap = {};
   let wallTypeMap = {};
@@ -253,7 +254,8 @@ export function aggregateHouseholdData(rows) {
     else if (desilVal === 2) desilCounts['Desil 2']++;
     else if (desilVal === 3) desilCounts['Desil 3']++;
     else if (desilVal === 4) desilCounts['Desil 4']++;
-    else desilCounts['Desil 5+']++;
+    else if (desilVal === 5) desilCounts['Desil 5']++;
+    else desilCounts['Desil 6+']++;
 
     // PBI Status (Supports String '1', Integer 1, or Boolean true)
     const pbiNas = String(r.pbi_nas) === '1' || r.pbi_nas === true || r.pbi_nas === 1;
@@ -266,13 +268,27 @@ export function aggregateHouseholdData(rows) {
     // Kecamatan Breakdown
     const kec = r.kecamatan || 'TIDAK TERIDENTIFIKASI';
     if (!kecamatanMap[kec]) {
-      kecamatanMap[kec] = { name: kec, desil1: 0, desil2: 0, desil3: 0, desil4: 0, total: 0 };
+      kecamatanMap[kec] = { name: kec, desil1: 0, desil2: 0, desil3: 0, desil4: 0, desil5: 0, total: 0 };
     }
     kecamatanMap[kec].total++;
     if (desilVal === 1) kecamatanMap[kec].desil1++;
     else if (desilVal === 2) kecamatanMap[kec].desil2++;
     else if (desilVal === 3) kecamatanMap[kec].desil3++;
     else if (desilVal === 4) kecamatanMap[kec].desil4++;
+    else if (desilVal === 5) kecamatanMap[kec].desil5++;
+
+    // Desa Breakdown (Desil per Desa)
+    const desa = r.kelurahan_desa || 'TIDAK TERIDENTIFIKASI';
+    const desaKey = `${kec}|${desa}`;
+    if (!desaMap[desaKey]) {
+      desaMap[desaKey] = { kecamatan: kec, desa: desa, desil1: 0, desil2: 0, desil3: 0, desil4: 0, desil5: 0, total: 0 };
+    }
+    desaMap[desaKey].total++;
+    if (desilVal === 1) desaMap[desaKey].desil1++;
+    else if (desilVal === 2) desaMap[desaKey].desil2++;
+    else if (desilVal === 3) desaMap[desaKey].desil3++;
+    else if (desilVal === 4) desaMap[desaKey].desil4++;
+    else if (desilVal === 5) desaMap[desaKey].desil5++;
 
     // Water Source
     const waterCode = parseInt(r.sumber_air_minum_utama, 10);
@@ -310,6 +326,7 @@ export function aggregateHouseholdData(rows) {
     desilCounts: Object.entries(desilCounts).map(([name, count]) => ({ name, count })),
     pbiCounts: Object.entries(pbiCounts).map(([name, count]) => ({ name, count })),
     kecamatanData: Object.values(kecamatanMap).sort((a, b) => b.total - a.total),
+    desaData: Object.values(desaMap).sort((a, b) => b.desil1 - a.desil1 || b.total - a.total),
     waterSourceData: Object.entries(waterSourceMap)
       .map(([name, count]) => ({ name, count }))
       .sort((a, b) => b.count - a.count),

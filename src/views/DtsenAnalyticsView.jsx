@@ -31,6 +31,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
   const [selectedDesil, setSelectedDesil] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
+  const [expandedKec, setExpandedKec] = useState(null);
   const itemsPerPage = 12;
 
   // Sync mode if prop changes
@@ -444,10 +445,11 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
               <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3">
                 {[
                   { id: 'desil', label: 'Sebaran Desil Kecamatan', icon: Layers },
+                  { id: 'desil-desa', label: 'Desil per Desa', icon: Home },
                   { id: 'pbi', label: 'Jaminan Kesehatan (PBI)', icon: HeartPulse },
                   { id: 'hunian', label: 'Air Minum & Sanitasi', icon: Droplets },
                   { id: 'energi', label: 'Energi & Bahan Bakar', icon: Zap },
-                  { id: 'tabel-kk', label: 'Tabel Detail & Pencarian KK', icon: Search }
+                  { id: 'tabel-kk', label: 'Tabel Detail KK', icon: Search }
                 ].map(tab => {
                   const Icon = tab.icon;
                   const isActive = activeTab === tab.id;
@@ -476,11 +478,11 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                     {/* Stacked Bar Chart */}
                     <div className="lg:col-span-2 p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
                       <h3 className="text-sm font-bold text-white mb-1 flex items-center justify-between">
-                        <span>Distribusi Desil Kemiskinan 1 - 4 per Kecamatan</span>
+                        <span>Distribusi Desil Kemiskinan 1 - 5 per Kecamatan</span>
                         <span className="text-[11px] font-mono text-emerald-400">11 Kecamatan HST</span>
                       </h3>
                       <p className="text-xs text-slate-400 mb-4">
-                        Klasifikasi desil 1 (sangat miskin) hingga desil 4 (rentan miskin) sesuai DTSEN.
+                        Klasifikasi desil 1 (sangat miskin) hingga desil 5 (menengah) sesuai DTSEN.
                       </p>
                       <div className="h-80 w-full">
                         <ResponsiveContainer width="100%" height="100%">
@@ -493,7 +495,8 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                             <Bar dataKey="desil1" name="Desil 1 (Sangat Miskin)" fill="#ef4444" stackId="a" radius={[0, 0, 0, 0]} />
                             <Bar dataKey="desil2" name="Desil 2 (Miskin)" fill="#f59e0b" stackId="a" />
                             <Bar dataKey="desil3" name="Desil 3 (Hampir Miskin)" fill="#06b6d4" stackId="a" />
-                            <Bar dataKey="desil4" name="Desil 4 (Rentan)" fill="#10b981" stackId="a" radius={[4, 4, 0, 0]} />
+                            <Bar dataKey="desil4" name="Desil 4 (Rentan)" fill="#10b981" stackId="a" />
+                            <Bar dataKey="desil5" name="Desil 5 (Menengah)" fill="#8b5cf6" stackId="a" radius={[4, 4, 0, 0]} />
                           </BarChart>
                         </ResponsiveContainer>
                       </div>
@@ -522,7 +525,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                         </ResponsiveContainer>
                       </div>
                       <div className="grid grid-cols-2 gap-2 text-[11px] font-semibold border-t border-slate-800 pt-3">
-                        {householdStats.desilCounts.slice(0, 4).map((d, i) => (
+                        {householdStats.desilCounts.slice(0, 5).map((d, i) => (
                           <div key={d.name} className="flex items-center justify-between">
                             <span className="flex items-center gap-1.5 text-slate-300">
                               <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: COLORS[i] }} />
@@ -566,6 +569,149 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                       ))}
                     </div>
                   </div>
+                </div>
+              )}
+
+              {/* TAB: DESIL PER DESA — Drilldown Kecamatan → Desa */}
+              {activeTab === 'desil-desa' && householdStats?.desaData && (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                      <Layers className="w-4 h-4 text-emerald-400" />
+                      Sebaran Desil per Kecamatan → Desa
+                    </h3>
+                    <span className="text-[11px] text-slate-400">Klik kecamatan untuk melihat desa</span>
+                  </div>
+
+                  {/* Kecamatan Cards — clickable */}
+                  {householdStats.kecamatanData.map(kec => {
+                    const isOpen = expandedKec === kec.name;
+                    const desaList = householdStats.desaData.filter(d => d.kecamatan === kec.name);
+                    const pctDesil1 = ((kec.desil1 / (kec.total || 1)) * 100).toFixed(1);
+                    return (
+                      <div key={kec.name} className="rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden shadow-md">
+                        {/* Kecamatan Header — clickable */}
+                        <button
+                          onClick={() => setExpandedKec(isOpen ? null : kec.name)}
+                          className="w-full p-4 flex items-center justify-between hover:bg-slate-800/50 transition cursor-pointer text-left"
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-extrabold font-mono transition ${
+                              isOpen ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 border border-slate-700'
+                            }`}>
+                              {isOpen ? '▼' : '▶'}
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-extrabold text-white">{kec.name}</h4>
+                              <p className="text-[11px] text-slate-400">
+                                {desaList.length} desa · {kec.total.toLocaleString('id-ID')} KK
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <div className="text-right hidden sm:block">
+                              <div className="flex items-center gap-2 text-[11px]">
+                                <span className="px-2 py-0.5 rounded-md bg-red-500/20 text-red-400 font-bold font-mono">D1: {kec.desil1.toLocaleString('id-ID')}</span>
+                                <span className="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-400 font-bold font-mono">D2: {kec.desil2.toLocaleString('id-ID')}</span>
+                                <span className="px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-400 font-bold font-mono">D3: {kec.desil3.toLocaleString('id-ID')}</span>
+                                <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 font-bold font-mono">D4: {kec.desil4.toLocaleString('id-ID')}</span>
+                                <span className="px-2 py-0.5 rounded-md bg-violet-500/20 text-violet-400 font-bold font-mono">D5: {kec.desil5.toLocaleString('id-ID')}</span>
+                              </div>
+                            </div>
+                            <div className={`text-right px-3 py-1.5 rounded-xl border font-mono text-xs font-extrabold ${
+                              parseFloat(pctDesil1) >= 10 ? 'bg-red-500/10 border-red-500/30 text-red-400' :
+                              parseFloat(pctDesil1) >= 5 ? 'bg-amber-500/10 border-amber-500/30 text-amber-400' :
+                              'bg-slate-800 border-slate-700 text-slate-400'
+                            }`}>
+                              {pctDesil1}% D1
+                            </div>
+                          </div>
+                        </button>
+
+                        {/* Expanded Desa Table */}
+                        {isOpen && (
+                          <div className="border-t border-slate-800">
+                            <div className="overflow-x-auto">
+                              <table className="w-full text-left text-xs">
+                                <thead className="bg-slate-950 text-slate-400 font-bold uppercase tracking-wider">
+                                  <tr>
+                                    <th className="p-3 pl-16">#</th>
+                                    <th className="p-3">Desa / Kelurahan</th>
+                                    <th className="p-3 text-center">Total KK</th>
+                                    <th className="p-3 text-center"><span className="text-red-400">Desil 1</span></th>
+                                    <th className="p-3 text-center"><span className="text-amber-400">Desil 2</span></th>
+                                    <th className="p-3 text-center"><span className="text-cyan-400">Desil 3</span></th>
+                                    <th className="p-3 text-center"><span className="text-emerald-400">Desil 4</span></th>
+                                    <th className="p-3 text-center"><span className="text-violet-400">Desil 5</span></th>
+                                    <th className="p-3 text-center">Desil 1+2</th>
+                                  </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                                  {desaList.map((d, i) => {
+                                    const miskin = d.desil1 + d.desil2;
+                                    const pctMiskin = ((miskin / (d.total || 1)) * 100).toFixed(1);
+                                    return (
+                                      <tr key={d.desa} className="hover:bg-slate-800/40 transition">
+                                        <td className="p-3 pl-16 text-slate-500 font-mono">{i + 1}</td>
+                                        <td className="p-3 font-bold text-white">{d.desa}</td>
+                                        <td className="p-3 text-center font-mono font-bold text-slate-200">{d.total.toLocaleString('id-ID')}</td>
+                                        <td className="p-3 text-center">
+                                          <span className={`font-mono font-bold ${d.desil1 > 0 ? 'text-red-400' : 'text-slate-600'}`}>
+                                            {d.desil1.toLocaleString('id-ID')}
+                                          </span>
+                                        </td>
+                                        <td className="p-3 text-center">
+                                          <span className={`font-mono font-bold ${d.desil2 > 0 ? 'text-amber-400' : 'text-slate-600'}`}>
+                                            {d.desil2.toLocaleString('id-ID')}
+                                          </span>
+                                        </td>
+                                        <td className="p-3 text-center">
+                                          <span className={`font-mono font-bold ${d.desil3 > 0 ? 'text-cyan-400' : 'text-slate-600'}`}>
+                                            {d.desil3.toLocaleString('id-ID')}
+                                          </span>
+                                        </td>
+                                        <td className="p-3 text-center">
+                                          <span className={`font-mono font-bold ${d.desil4 > 0 ? 'text-emerald-400' : 'text-slate-600'}`}>
+                                            {d.desil4.toLocaleString('id-ID')}
+                                          </span>
+                                        </td>
+                                        <td className="p-3 text-center">
+                                          <span className={`font-mono font-bold ${d.desil5 > 0 ? 'text-violet-400' : 'text-slate-600'}`}>
+                                            {d.desil5.toLocaleString('id-ID')}
+                                          </span>
+                                        </td>
+                                        <td className="p-3 text-center">
+                                          <div className="flex items-center justify-center gap-1.5">
+                                            <span className="font-mono font-extrabold text-rose-400">{miskin.toLocaleString('id-ID')}</span>
+                                            <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
+                                              parseFloat(pctMiskin) >= 50 ? 'bg-red-500/20 text-red-300' :
+                                              parseFloat(pctMiskin) >= 30 ? 'bg-amber-500/20 text-amber-300' :
+                                              'bg-slate-700 text-slate-400'
+                                            }`}>
+                                              {pctMiskin}%
+                                            </span>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    );
+                                  })}
+                                </tbody>
+                              </table>
+                            </div>
+                            {/* Subtotal footer */}
+                            <div className="p-3 bg-slate-950 border-t border-slate-800 flex items-center justify-between text-[11px] pl-16">
+                              <span className="text-slate-400">
+                                <strong className="text-white">{desaList.length}</strong> desa di {kec.name}
+                              </span>
+                              <span className="text-slate-400">
+                                Desil 1+2: <strong className="text-rose-400 font-mono">{(kec.desil1 + kec.desil2).toLocaleString('id-ID')}</strong> KK
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
 
