@@ -153,14 +153,14 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode }) {
               </span>
             </div>
             <div className="flex items-baseline gap-0.5">
-              {item.prefix && <span className="text-[9px] font-semibold text-slate-400">{item.prefix}</span>}
+              {item.prefix && <span className="text-[9px] font-semibold text-slate-500 dark:text-slate-400">{item.prefix}</span>}
               <span className="text-base font-extrabold text-slate-900 dark:text-white tracking-tight">{item.value}</span>
             </div>
-            <p className="text-[8px] text-slate-400 dark:text-slate-500 mt-0.5">{item.target}</p>
+            <p className="text-[8px] text-slate-500 dark:text-slate-400 dark:text-slate-500 mt-0.5">{item.target}</p>
             <div className="flex items-center mt-0.5">
               {item.trend === 'up' && <TrendingUp className="w-3 h-3 text-emerald-500" />}
               {item.trend === 'down-good' && <TrendingDown className="w-3 h-3 text-emerald-500" />}
-              {item.trend === 'stable' && <Minus className="w-3 h-3 text-slate-400" />}
+              {item.trend === 'stable' && <Minus className="w-3 h-3 text-slate-500 dark:text-slate-400" />}
               <span className="text-[8px] text-blue-500 dark:text-blue-400 font-semibold ml-auto">Detail →</span>
             </div>
           </div>
@@ -182,7 +182,7 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode }) {
                 <span className={`text-[8px] font-black px-1.5 py-0.5 rounded-full ${misi.badgeColor} uppercase tracking-wider`}>
                   {misi.misiNo}
                 </span>
-                <span className="text-[8px] font-bold text-slate-400 group-hover:text-emerald-400 transition flex items-center gap-0.5">
+                <span className="text-[8px] font-bold text-slate-500 dark:text-slate-400 group-hover:text-emerald-400 transition flex items-center gap-0.5">
                   RPJMD HST <ChevronRight className="w-2.5 h-2.5" />
                 </span>
               </div>
@@ -194,7 +194,7 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode }) {
               </p>
             </div>
             <div className="mt-1.5 pt-1 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-[7.5px]">
-              <span className="text-slate-400 font-medium">Target RPJMD 2026</span>
+              <span className="text-slate-500 dark:text-slate-400 font-medium">Target RPJMD 2026</span>
               <span className="font-extrabold text-emerald-600 dark:text-emerald-400 group-hover:underline flex items-center gap-0.5">
                 Buka Menu Misi <ChevronRight className="w-2 h-2" />
               </span>
@@ -274,7 +274,7 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode }) {
                   </div>
                   <div className="text-center">
                     <p className="text-[8.5px] text-slate-500 dark:text-slate-400 font-medium">Realisasi / Target</p>
-                    <p className="text-[9.5px] font-extrabold text-emerald-600 dark:text-emerald-400">{realisasiApbd.pendapatan.realisasi} <span className="text-slate-400 font-normal">/ {realisasiApbd.pendapatan.target}</span></p>
+                    <p className="text-[9.5px] font-extrabold text-emerald-600 dark:text-emerald-400">{realisasiApbd.pendapatan.realisasi} <span className="text-slate-500 dark:text-slate-400 font-normal">/ {realisasiApbd.pendapatan.target}</span></p>
                   </div>
                 </div>
 
@@ -309,7 +309,7 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode }) {
                   </div>
                   <div className="text-center">
                     <p className="text-[8.5px] text-slate-500 dark:text-slate-400 font-medium">Realisasi / Pagu</p>
-                    <p className="text-[9.5px] font-extrabold text-indigo-600 dark:text-indigo-400">{realisasiApbd.belanja.realisasi} <span className="text-slate-400 font-normal">/ {realisasiApbd.belanja.pagu}</span></p>
+                    <p className="text-[9.5px] font-extrabold text-indigo-600 dark:text-indigo-400">{realisasiApbd.belanja.realisasi} <span className="text-slate-500 dark:text-slate-400 font-normal">/ {realisasiApbd.belanja.pagu}</span></p>
                   </div>
                 </div>
 
@@ -358,15 +358,15 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode }) {
                 { name: 'Pandawan', d1: 680, d2: 1950, total: 7610 },
                 { name: 'Limpasu', d1: 420, d2: 780, total: 2857 }
               ].map((kec) => (
-                <div key={kec.name} className="p-1.5 rounded-lg bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800 flex items-center justify-between text-[9px] transition">
+                <div key={kec.name} className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-900/60 hover:bg-slate-200 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 flex items-center justify-between text-[9px] transition">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-                    <span className="font-bold text-slate-200">{kec.name}</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 shrink-0" />
+                    <span className="font-bold text-slate-700 dark:text-slate-200">{kec.name}</span>
                   </div>
                   <div className="flex items-center gap-2 font-mono">
-                    <span className="text-amber-400 font-bold" title="Desil 1 (Sangat Miskin)">D1: {kec.d1.toLocaleString('id-ID')}</span>
-                    <span className="text-cyan-400" title="Desil 2 (Miskin)">D2: {kec.d2.toLocaleString('id-ID')}</span>
-                    <span className="text-slate-400 text-[8px]" title="Total KK">Total: {kec.total.toLocaleString('id-ID')}</span>
+                    <span className="text-amber-600 dark:text-amber-400 font-bold" title="Desil 1 (Sangat Miskin)">D1: {kec.d1.toLocaleString('id-ID')}</span>
+                    <span className="text-cyan-600 dark:text-cyan-400" title="Desil 2 (Miskin)">D2: {kec.d2.toLocaleString('id-ID')}</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-[8px]" title="Total KK">Total: {kec.total.toLocaleString('id-ID')}</span>
                   </div>
                 </div>
               ))}
@@ -382,10 +382,10 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode }) {
               <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-blue-600/20 text-blue-400 border border-blue-500/30">
                 Polygon (Wilayah)
               </span>
-              <span className="text-[9px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
+              <span className="text-[9px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-700">
                 3D VIEW
               </span>
-              <span className="text-[9px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
+              <span className="text-[9px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-700">
                 Pilih Kolom
               </span>
             </div>
@@ -415,11 +415,11 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode }) {
                     </div>
                     <div className="flex items-center gap-4 text-right">
                       <div>
-                        <p className="text-[8px] text-slate-400">Populasi</p>
+                        <p className="text-[8px] text-slate-500 dark:text-slate-400">Populasi</p>
                         <p className="text-xs font-black text-blue-300">{activeKec.populasi.toLocaleString('id-ID')} Jiwa</p>
                       </div>
                       <div>
-                        <p className="text-[8px] text-slate-400">Luas Wilayah</p>
+                        <p className="text-[8px] text-slate-500 dark:text-slate-400">Luas Wilayah</p>
                         <p className="text-xs font-black text-white">{activeKec.luas} km²</p>
                       </div>
                     </div>
@@ -516,11 +516,11 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode }) {
 
             {/* Map Legend Footer */}
             <div className="flex-shrink-0 flex items-center gap-2 mt-1.5 pt-1 border-t border-slate-800 text-[8px] flex-wrap">
-              <span className="font-bold text-slate-400">LEGENDA:</span>
+              <span className="font-bold text-slate-500 dark:text-slate-400">LEGENDA:</span>
               {kecamatanList.slice(0, 6).map((kec) => (
                 <div key={kec.id} className="flex items-center gap-0.5 cursor-pointer" onClick={() => setSelectedKecId(kec.id)}>
                   <span className="w-2.5 h-2.5 rounded-sm border border-white/50" style={{ backgroundColor: kec.color }} />
-                  <span className={`${selectedKecId === kec.id ? 'text-white font-bold' : 'text-slate-400'}`}>{kec.nama}</span>
+                  <span className={`${selectedKecId === kec.id ? 'text-white font-bold' : 'text-slate-500 dark:text-slate-400'}`}>{kec.nama}</span>
                 </div>
               ))}
               <span className="text-slate-500">+5</span>
@@ -665,7 +665,7 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode }) {
                 <h4 className="text-[10px] font-bold text-slate-800 dark:text-slate-200 truncate group-hover:text-blue-500 transition leading-tight">
                   {item.judul}
                 </h4>
-                <span className="text-[8px] text-slate-400 block">{item.tanggal}</span>
+                <span className="text-[8px] text-slate-500 dark:text-slate-400 block">{item.tanggal}</span>
               </div>
             </div>
           ))}
@@ -674,7 +674,7 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode }) {
 
       {/* Footer */}
       <div className="flex-shrink-0 text-center py-0.5">
-        <p className="text-[8px] text-slate-400 dark:text-slate-500">
+        <p className="text-[8px] text-slate-500 dark:text-slate-400 dark:text-slate-500">
           © 2025 Diskominfo SP HST — Dashboard Kepala Daerah Kabupaten Hulu Sungai Tengah
         </p>
       </div>

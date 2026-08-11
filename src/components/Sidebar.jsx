@@ -115,20 +115,20 @@ export default function Sidebar({ activeTab, setActiveTab, sidebarOpen, setSideb
 
       {/* Sidebar Container */}
       <aside className={`
-        fixed lg:static top-16 left-0 h-[calc(100vh-4rem)] bg-slate-950/95 z-30 transition-all duration-300 shrink-0 overflow-hidden
-        ${sidebarOpen 
-          ? 'w-64 opacity-100 border-r border-slate-800/80 translate-x-0' 
+        fixed lg:static top-16 left-0 h-[calc(100vh-4rem)] bg-white dark:bg-slate-950/95 z-30 transition-all duration-300 shrink-0 overflow-hidden
+        ${sidebarOpen
+          ? 'w-64 opacity-100 border-r border-zinc-200 dark:border-slate-800/80 translate-x-0'
           : 'w-0 opacity-0 border-none -translate-x-full lg:translate-x-0 pointer-events-none'}
       `}>
         <div className="w-64 flex flex-col h-full">
           {/* Menu Label & Collapse Toggle */}
           <div className="px-4 pt-3 pb-2 flex items-center justify-between">
-            <p className="text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+            <p className="text-[10px] font-bold tracking-wider text-zinc-500 dark:text-slate-500 uppercase">
               Menu Utama Dashboard HST
             </p>
             <button
               onClick={() => setSidebarOpen(false)}
-              className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+              className="p-1 rounded-lg text-zinc-400 dark:text-slate-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-slate-800 transition"
               title="Sembunyikan Sidebar"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -150,27 +150,27 @@ export default function Sidebar({ activeTab, setActiveTab, sidebarOpen, setSideb
                     }}
                     className={`
                       w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 group
-                      ${isActive 
-                        ? 'bg-gradient-to-r from-emerald-600 to-teal-700 text-white shadow-lg shadow-emerald-950/50' 
-                        : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/80'}
+                      ${isActive
+                        ? 'bg-gradient-to-r from-emerald-600 to-teal-700 text-white shadow-lg shadow-emerald-950/50'
+                        : 'text-zinc-500 dark:text-slate-400 hover:text-zinc-900 dark:hover:text-slate-100 hover:bg-zinc-100 dark:hover:bg-slate-900/80'}
                     `}
                   >
                     <div className="flex items-center gap-3">
-                      <Icon className={`w-4 h-4 transition ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-emerald-400'}`} />
+                      <Icon className={`w-4 h-4 transition ${isActive ? 'text-white' : 'text-zinc-400 dark:text-slate-400 group-hover:text-emerald-500 dark:group-hover:text-emerald-400'}`} />
                       <span>{item.label}</span>
                     </div>
 
                     {item.badge ? (
                       <span className={`
                         text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider border
-                        ${isActive 
-                          ? 'bg-white/20 text-white border-white/30' 
-                          : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/30'}
+                        ${isActive
+                          ? 'bg-white/20 text-white border-white/30'
+                          : 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/30'}
                       `}>
                         {item.badge}
                       </span>
                     ) : (
-                      <ChevronRight className={`w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition ${isActive ? 'opacity-100 text-white' : 'text-slate-500'}`} />
+                      <ChevronRight className={`w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition ${isActive ? 'opacity-100 text-white' : 'text-zinc-400 dark:text-slate-500'}`} />
                     )}
                   </button>
                 );
@@ -185,11 +185,11 @@ export default function Sidebar({ activeTab, setActiveTab, sidebarOpen, setSideb
                       onClick={() => item.setOpen(!item.isOpen)}
                       className={`
                         w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200
-                        ${isSubActive ? 'text-white bg-slate-900/40' : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/80'}
+                        ${isSubActive ? 'text-zinc-900 dark:text-white bg-zinc-100 dark:bg-slate-900/40' : 'text-zinc-500 dark:text-slate-400 hover:text-zinc-900 dark:hover:text-slate-100 hover:bg-zinc-100 dark:hover:bg-slate-900/80'}
                       `}
                     >
                       <div className="flex items-center gap-3">
-                        <Icon className={`w-4 h-4 ${isSubActive ? 'text-emerald-400' : 'text-slate-400'}`} />
+                        <Icon className={`w-4 h-4 ${isSubActive ? 'text-emerald-500 dark:text-emerald-400' : 'text-zinc-400 dark:text-slate-400'}`} />
                         <span>{item.label}</span>
                       </div>
                       {item.isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -208,9 +208,9 @@ export default function Sidebar({ activeTab, setActiveTab, sidebarOpen, setSideb
                               }}
                               className={`
                                 w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-all duration-200
-                                ${isSelected 
-                                  ? 'bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-bold shadow' 
-                                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/50'}
+                                ${isSelected
+                                  ? 'bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-bold shadow'
+                                  : 'text-zinc-500 dark:text-slate-400 hover:text-zinc-900 dark:hover:text-slate-200 hover:bg-zinc-100 dark:hover:bg-slate-900/50'}
                               `}
                             >
                               {sub.label}
@@ -228,15 +228,15 @@ export default function Sidebar({ activeTab, setActiveTab, sidebarOpen, setSideb
           </nav>
 
           {/* Footer Widget inside Sidebar */}
-          <div className="p-4 m-3 rounded-2xl bg-gradient-to-br from-emerald-950/60 to-slate-900 border border-emerald-500/20 text-center shrink-0">
-            <div className="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 mx-auto mb-2 shadow-glow-green">
+          <div className="p-4 m-3 rounded-2xl bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/60 dark:to-slate-900 border border-emerald-200 dark:border-emerald-500/20 text-center shrink-0">
+            <div className="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 mx-auto mb-2 shadow-glow-green">
               <ShieldCheck className="w-4 h-4" />
             </div>
-            <h5 className="text-xs font-bold text-slate-200">Satu Data Indonesia</h5>
-            <p className="text-[10px] text-slate-400 mt-0.5">
+            <h5 className="text-xs font-bold text-zinc-800 dark:text-slate-200">Satu Data Indonesia</h5>
+            <p className="text-[10px] text-zinc-500 dark:text-slate-400 mt-0.5">
               Diskominfo SP HST
             </p>
-            <div className="mt-2 text-[10px] text-emerald-400 font-semibold bg-emerald-950/80 py-1 px-2 rounded-lg border border-emerald-800/40">
+            <div className="mt-2 text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold bg-emerald-100 dark:bg-emerald-950/80 py-1 px-2 rounded-lg border border-emerald-300 dark:border-emerald-800/40">
               #HST_MURAKATA
             </div>
           </div>

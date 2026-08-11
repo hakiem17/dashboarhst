@@ -336,18 +336,18 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 
                 {/* Total KK Card */}
-                <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md relative overflow-hidden group hover:border-emerald-500/50 transition">
+                <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md relative overflow-hidden group hover:border-emerald-500/50 transition">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Keluarga (KK)</p>
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                      <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Keluarga (KK)</p>
+                      <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
                         {householdStats.totalKK.toLocaleString('id-ID')}
                       </h3>
                       <div className="flex items-center gap-1.5 mt-2">
                         <span className="text-[10px] bg-emerald-500/20 text-emerald-400 font-bold px-2 py-0.5 rounded-md">
                           DTSEN HST 2026
                         </span>
-                        <span className="text-[10px] text-slate-400">100% Terverifikasi</span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400">100% Terverifikasi</span>
                       </div>
                     </div>
                     <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -357,7 +357,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                 </div>
 
                 {/* Desil 1 Card */}
-                <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md relative overflow-hidden group hover:border-amber-500/50 transition">
+                <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md relative overflow-hidden group hover:border-amber-500/50 transition">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-[11px] font-bold text-amber-400 uppercase tracking-wider">Desil 1 (Sangat Miskin)</p>
@@ -368,7 +368,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                         <span className="text-[10px] bg-amber-500/20 text-amber-300 font-bold px-2 py-0.5 rounded-md">
                           {((householdStats.desilCounts.find(d => d.name === 'Desil 1')?.count || 0) / (householdStats.totalKK || 1) * 100).toFixed(1)}%
                         </span>
-                        <span className="text-[10px] text-slate-400">Prioritas Utama P3KE</span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400">Prioritas Utama P3KE</span>
                       </div>
                     </div>
                     <div className="p-3 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
@@ -378,7 +378,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                 </div>
 
                 {/* PBI JKN Card */}
-                <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md relative overflow-hidden group hover:border-cyan-500/50 transition">
+                <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md relative overflow-hidden group hover:border-cyan-500/50 transition">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-[11px] font-bold text-cyan-400 uppercase tracking-wider">Cakupan PBI JKN</p>
@@ -389,7 +389,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                         <span className="text-[10px] bg-cyan-500/20 text-cyan-300 font-bold px-2 py-0.5 rounded-md">
                           APBN + APBD
                         </span>
-                        <span className="text-[10px] text-slate-400">Jaminan Kesehatan</span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400">Jaminan Kesehatan</span>
                       </div>
                     </div>
                     <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
@@ -399,7 +399,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                 </div>
 
                 {/* RTLH Card */}
-                <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md relative overflow-hidden group hover:border-rose-500/50 transition">
+                <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md relative overflow-hidden group hover:border-rose-500/50 transition">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-[11px] font-bold text-rose-400 uppercase tracking-wider">Indikasi RTLH</p>
@@ -410,7 +410,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                         <span className="text-[10px] bg-rose-500/20 text-rose-300 font-bold px-2 py-0.5 rounded-md">
                           {((householdStats.nonLaikHuniCount / (householdStats.totalKK || 1)) * 100).toFixed(1)}%
                         </span>
-                        <span className="text-[10px] text-slate-400">Rumah Tidak Layak</span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400">Rumah Tidak Layak</span>
                       </div>
                     </div>
                     <div className="p-3 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20">
@@ -442,7 +442,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
               </div>
 
               {/* Household Sub-Tabs Navigation */}
-              <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3">
+              <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                 {[
                   { id: 'desil', label: 'Sebaran Desil Kecamatan', icon: Layers },
                   { id: 'desil-desa', label: 'Desil per Desa', icon: Home },
@@ -460,7 +460,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                       className={`px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
                         isActive
                           ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 shadow-md shadow-emerald-950/40 font-extrabold'
-                          : 'bg-slate-900 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-700'
+                          : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -476,12 +476,12 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     
                     {/* Stacked Bar Chart */}
-                    <div className="lg:col-span-2 p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
-                      <h3 className="text-sm font-bold text-white mb-1 flex items-center justify-between">
+                    <div className="lg:col-span-2 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1 flex items-center justify-between">
                         <span>Distribusi Desil Kemiskinan 1 - 5 per Kecamatan</span>
                         <span className="text-[11px] font-mono text-emerald-400">11 Kecamatan HST</span>
                       </h3>
-                      <p className="text-xs text-slate-400 mb-4">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
                         Klasifikasi desil 1 (sangat miskin) hingga desil 5 (menengah) sesuai DTSEN.
                       </p>
                       <div className="h-80 w-full">
@@ -503,12 +503,12 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                     </div>
 
                     {/* Donut Chart Proporsi */}
-                    <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md flex flex-col justify-between">
+                    <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md flex flex-col justify-between">
                       <div>
-                        <h3 className="text-sm font-bold text-white mb-1">
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
                           Proporsi Komposisi Desil Kabupaten
                         </h3>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
                           Persentase pembagian desil di Kab. Hulu Sungai Tengah.
                         </p>
                       </div>
@@ -524,14 +524,14 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                           </PieChart>
                         </ResponsiveContainer>
                       </div>
-                      <div className="grid grid-cols-2 gap-2 text-[11px] font-semibold border-t border-slate-800 pt-3">
+                      <div className="grid grid-cols-2 gap-2 text-[11px] font-semibold border-t border-slate-200 dark:border-slate-800 pt-3">
                         {householdStats.desilCounts.slice(0, 5).map((d, i) => (
                           <div key={d.name} className="flex items-center justify-between">
-                            <span className="flex items-center gap-1.5 text-slate-300">
+                            <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                               <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: COLORS[i] }} />
                               {d.name}
                             </span>
-                            <span className="font-mono text-white">{d.count.toLocaleString('id-ID')}</span>
+                            <span className="font-mono text-slate-900 dark:text-white">{d.count.toLocaleString('id-ID')}</span>
                           </div>
                         ))}
                       </div>
@@ -540,23 +540,23 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                   </div>
 
                   {/* Priority Ranking Table */}
-                  <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
-                    <h3 className="text-sm font-bold text-white mb-3 flex items-center justify-between">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center justify-between">
                       <span>Peringkat Prioritas Kecamatan (Berdasarkan Jumlah Desil 1)</span>
-                      <span className="text-xs text-slate-400">Urutan Prioritas Penanganan</span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">Urutan Prioritas Penanganan</span>
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {householdStats.kecamatanData.slice(0, 3).map((kec, idx) => (
-                        <div key={kec.name} className="p-4 rounded-xl bg-slate-950 border border-amber-500/30 flex items-center justify-between">
+                        <div key={kec.name} className="p-4 rounded-xl bg-amber-50 dark:bg-slate-950 border border-amber-300 dark:border-amber-500/30 flex items-center justify-between">
                           <div>
                             <div className="flex items-center gap-2">
                               <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold flex items-center justify-center font-mono">
                                 #{idx + 1}
                               </span>
-                              <h4 className="font-bold text-white text-sm">{kec.name}</h4>
+                              <h4 className="font-bold text-slate-900 dark:text-white text-sm">{kec.name}</h4>
                             </div>
-                            <p className="text-xs text-slate-400 mt-1">
-                              Total KK: <span className="text-white font-mono">{kec.total.toLocaleString('id-ID')}</span>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                              Total KK: <span className="text-slate-900 dark:text-white font-mono">{kec.total.toLocaleString('id-ID')}</span>
                             </p>
                           </div>
                           <div className="text-right">
@@ -576,11 +576,11 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
               {activeTab === 'desil-desa' && householdStats?.desaData && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                       <Layers className="w-4 h-4 text-emerald-400" />
                       Sebaran Desil per Kecamatan → Desa
                     </h3>
-                    <span className="text-[11px] text-slate-400">Klik kecamatan untuk melihat desa</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">Klik kecamatan untuk melihat desa</span>
                   </div>
 
                   {/* Kecamatan Cards — clickable */}
@@ -589,21 +589,21 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                     const desaList = householdStats.desaData.filter(d => d.kecamatan === kec.name);
                     const pctDesil1 = ((kec.desil1 / (kec.total || 1)) * 100).toFixed(1);
                     return (
-                      <div key={kec.name} className="rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden shadow-md">
+                      <div key={kec.name} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-md">
                         {/* Kecamatan Header — clickable */}
                         <button
                           onClick={() => setExpandedKec(isOpen ? null : kec.name)}
-                          className="w-full p-4 flex items-center justify-between hover:bg-slate-800/50 transition cursor-pointer text-left"
+                          className="w-full p-4 flex items-center justify-between hover:bg-slate-100 dark:hover:bg-slate-800/50 transition cursor-pointer text-left"
                         >
                           <div className="flex items-center gap-3">
                             <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-extrabold font-mono transition ${
-                              isOpen ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 border border-slate-700'
+                              isOpen ? 'bg-emerald-500 text-slate-950' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700'
                             }`}>
                               {isOpen ? '▼' : '▶'}
                             </div>
                             <div>
-                              <h4 className="text-sm font-extrabold text-white">{kec.name}</h4>
-                              <p className="text-[11px] text-slate-400">
+                              <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">{kec.name}</h4>
+                              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                                 {desaList.length} desa · {kec.total.toLocaleString('id-ID')} KK
                               </p>
                             </div>
@@ -621,7 +621,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                             <div className={`text-right px-3 py-1.5 rounded-xl border font-mono text-xs font-extrabold ${
                               parseFloat(pctDesil1) >= 10 ? 'bg-red-500/10 border-red-500/30 text-red-400' :
                               parseFloat(pctDesil1) >= 5 ? 'bg-amber-500/10 border-amber-500/30 text-amber-400' :
-                              'bg-slate-800 border-slate-700 text-slate-400'
+                              'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400'
                             }`}>
                               {pctDesil1}% D1
                             </div>
@@ -630,10 +630,10 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
 
                         {/* Expanded Desa Table */}
                         {isOpen && (
-                          <div className="border-t border-slate-800">
+                          <div className="border-t border-slate-200 dark:border-slate-800">
                             <div className="overflow-x-auto">
                               <table className="w-full text-left text-xs">
-                                <thead className="bg-slate-950 text-slate-400 font-bold uppercase tracking-wider">
+                                <thead className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 font-bold uppercase tracking-wider">
                                   <tr>
                                     <th className="p-3 pl-16">#</th>
                                     <th className="p-3">Desa / Kelurahan</th>
@@ -646,15 +646,15 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                                     <th className="p-3 text-center">Desil 1+2</th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 text-slate-700 dark:text-slate-300">
                                   {desaList.map((d, i) => {
                                     const miskin = d.desil1 + d.desil2;
                                     const pctMiskin = ((miskin / (d.total || 1)) * 100).toFixed(1);
                                     return (
-                                      <tr key={d.desa} className="hover:bg-slate-800/40 transition">
+                                      <tr key={d.desa} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                                         <td className="p-3 pl-16 text-slate-500 font-mono">{i + 1}</td>
-                                        <td className="p-3 font-bold text-white">{d.desa}</td>
-                                        <td className="p-3 text-center font-mono font-bold text-slate-200">{d.total.toLocaleString('id-ID')}</td>
+                                        <td className="p-3 font-bold text-slate-900 dark:text-white">{d.desa}</td>
+                                        <td className="p-3 text-center font-mono font-bold text-slate-800 dark:text-slate-200">{d.total.toLocaleString('id-ID')}</td>
                                         <td className="p-3 text-center">
                                           <span className={`font-mono font-bold ${d.desil1 > 0 ? 'text-red-400' : 'text-slate-600'}`}>
                                             {d.desil1.toLocaleString('id-ID')}
@@ -686,7 +686,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                                             <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
                                               parseFloat(pctMiskin) >= 50 ? 'bg-red-500/20 text-red-300' :
                                               parseFloat(pctMiskin) >= 30 ? 'bg-amber-500/20 text-amber-300' :
-                                              'bg-slate-700 text-slate-400'
+                                              'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400'
                                             }`}>
                                               {pctMiskin}%
                                             </span>
@@ -699,11 +699,11 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                               </table>
                             </div>
                             {/* Subtotal footer */}
-                            <div className="p-3 bg-slate-950 border-t border-slate-800 flex items-center justify-between text-[11px] pl-16">
-                              <span className="text-slate-400">
-                                <strong className="text-white">{desaList.length}</strong> desa di {kec.name}
+                            <div className="p-3 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] pl-16">
+                              <span className="text-slate-500 dark:text-slate-400">
+                                <strong className="text-slate-900 dark:text-white">{desaList.length}</strong> desa di {kec.name}
                               </span>
-                              <span className="text-slate-400">
+                              <span className="text-slate-500 dark:text-slate-400">
                                 Desil 1+2: <strong className="text-rose-400 font-mono">{(kec.desil1 + kec.desil2).toLocaleString('id-ID')}</strong> KK
                               </span>
                             </div>
@@ -719,11 +719,11 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
               {activeTab === 'pbi' && (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   
-                  <div className="lg:col-span-2 p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
-                    <h3 className="text-sm font-bold text-white mb-1">
+                  <div className="lg:col-span-2 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
                       Cakupan Penerima Bantuan Iuran (PBI JKN) APBN vs APBD Pemda
                     </h3>
-                    <p className="text-xs text-slate-400 mb-4">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
                       Distribusi perlindungan jaminan kesehatan masyarakat kurang mampu di Kab. Hulu Sungai Tengah.
                     </p>
                     <div className="h-72 w-full">
@@ -739,10 +739,10 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md flex flex-col justify-between">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md flex flex-col justify-between">
                     <div>
-                      <h4 className="text-sm font-bold text-white mb-1">Ringkasan Perlindungan JKN</h4>
-                      <p className="text-xs text-slate-400">Status jaminan kesehatan bagi keluarga terdaftar.</p>
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1">Ringkasan Perlindungan JKN</h4>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">Status jaminan kesehatan bagi keluarga terdaftar.</p>
                     </div>
                     <div className="space-y-4 my-4">
                       {householdStats.pbiCounts.map((item, idx) => {
@@ -750,10 +750,10 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                         return (
                           <div key={item.name} className="space-y-1">
                             <div className="flex justify-between text-xs font-semibold">
-                              <span className="text-slate-300">{item.name}</span>
+                              <span className="text-slate-700 dark:text-slate-300">{item.name}</span>
                               <span className="font-mono text-cyan-400">{item.count.toLocaleString('id-ID')} ({pct}%)</span>
                             </div>
-                            <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                            <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
                               <div 
                                 className="bg-gradient-to-r from-cyan-500 to-teal-400 h-2 rounded-full" 
                                 style={{ width: `${Math.min(pct * 2, 100)}%` }} 
@@ -776,11 +776,11 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   
                   {/* Air Minum */}
-                  <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
                     <h4 className="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2 flex items-center gap-2">
                       <Droplets className="w-4 h-4 text-cyan-400" /> Sumber Air Minum Utama
                     </h4>
-                    <p className="text-[11px] text-slate-400 mb-3">Distribusi fasilitas sumber air minum keluarga</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Distribusi fasilitas sumber air minum keluarga</p>
                     <div className="h-64 w-full">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={householdStats.waterSourceData.slice(0, 6)} layout="vertical">
@@ -794,11 +794,11 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                   </div>
 
                   {/* Jenis Lantai */}
-                  <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
                     <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-2">
                       <Home className="w-4 h-4 text-emerald-400" /> Jenis Lantai Terluas
                     </h4>
-                    <p className="text-[11px] text-slate-400 mb-3">Material lantai rumah (indikator kelayakan)</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Material lantai rumah (indikator kelayakan)</p>
                     <div className="h-64 w-full">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={householdStats.floorTypeData.slice(0, 6)} layout="vertical">
@@ -812,11 +812,11 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                   </div>
 
                   {/* Jenis Kloset / Sanitasi */}
-                  <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
                     <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-2">
                       <Building2 className="w-4 h-4 text-amber-400" /> Fasilitas Kloset & Sanitasi
                     </h4>
-                    <p className="text-[11px] text-slate-400 mb-3">Penggunaan kloset leher angsa vs cemplung</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Penggunaan kloset leher angsa vs cemplung</p>
                     <div className="h-64 w-full">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={householdStats.latrineTypeData.slice(0, 6)} layout="vertical">
@@ -837,11 +837,11 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   
                   {/* Bahan Bakar Memasak */}
-                  <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
                     <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-2">
                       <Flame className="w-4 h-4 text-amber-400" /> Bahan Bakar Utama Memasak
                     </h4>
-                    <p className="text-[11px] text-slate-400 mb-3">Penggunaan Gas LPG 3kg Subsidi vs Kayu Bakar</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Penggunaan Gas LPG 3kg Subsidi vs Kayu Bakar</p>
                     <div className="h-72 w-full">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={householdStats.cookingFuelData.slice(0, 6)} layout="vertical">
@@ -855,11 +855,11 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                   </div>
 
                   {/* Jenis Dinding */}
-                  <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
                     <h4 className="text-xs font-bold text-violet-400 uppercase tracking-wider mb-2 flex items-center gap-2">
                       <Building2 className="w-4 h-4 text-violet-400" /> Jenis Dinding Terluas
                     </h4>
-                    <p className="text-[11px] text-slate-400 mb-3">Ketahanan fisik konstruksi dinding rumah</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Ketahanan fisik konstruksi dinding rumah</p>
                     <div className="h-72 w-full">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={householdStats.wallTypeData.slice(0, 6)} layout="vertical">
@@ -887,16 +887,16 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
           {individualStats && (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {/* Total NIK */}
-              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md relative overflow-hidden group hover:border-emerald-500/50 transition">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md relative overflow-hidden group hover:border-emerald-500/50 transition">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">Total Individu (NIK)</p>
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
                       {individualStats.totalIndividu.toLocaleString('id-ID')}
                     </h3>
                     <div className="flex items-center gap-1.5 mt-2">
                       <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-md">Data DTSEN</span>
-                      <span className="text-[10px] text-slate-400">Kab. HST</span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400">Kab. HST</span>
                     </div>
                   </div>
                   <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -906,7 +906,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
               </div>
 
               {/* Gender Ratio */}
-              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md relative overflow-hidden group hover:border-blue-500/50 transition">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md relative overflow-hidden group hover:border-blue-500/50 transition">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-[11px] font-bold text-blue-400 uppercase tracking-wider">Laki-laki / Perempuan</p>
@@ -926,7 +926,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
               </div>
 
               {/* Stunting */}
-              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md relative overflow-hidden group hover:border-rose-500/50 transition">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md relative overflow-hidden group hover:border-rose-500/50 transition">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-[11px] font-bold text-rose-400 uppercase tracking-wider">Indikasi Stunting</p>
@@ -937,7 +937,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                       <span className="text-[10px] bg-rose-500/20 text-rose-300 font-bold px-2 py-0.5 rounded-md">
                         {((individualStats.stuntingCount / (individualStats.totalIndividu || 1)) * 100).toFixed(2)}%
                       </span>
-                      <span className="text-[10px] text-slate-400">dari total NIK</span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400">dari total NIK</span>
                     </div>
                   </div>
                   <div className="p-3 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20">
@@ -947,7 +947,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
               </div>
 
               {/* Bekerja */}
-              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md relative overflow-hidden group hover:border-teal-500/50 transition">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md relative overflow-hidden group hover:border-teal-500/50 transition">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-[11px] font-bold text-teal-400 uppercase tracking-wider">Penduduk Bekerja</p>
@@ -958,7 +958,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                       <span className="text-[10px] bg-teal-500/20 text-teal-300 font-bold px-2 py-0.5 rounded-md">
                         {(((individualStats.workData.find(w => w.name === 'Bekerja')?.count || 0) / (individualStats.totalIndividu || 1)) * 100).toFixed(1)}%
                       </span>
-                      <span className="text-[10px] text-slate-400">Partisipasi Kerja</span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400">Partisipasi Kerja</span>
                     </div>
                   </div>
                   <div className="p-3 rounded-xl bg-teal-500/10 text-teal-400 border border-teal-500/20">
@@ -992,7 +992,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
           )}
 
           {/* Individual Sub-Tabs */}
-          <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3">
+          <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
             {[
               { id: 'demografi', label: 'Demografi & Gender', icon: Users },
               { id: 'pekerjaan', label: 'Ketenagakerjaan & Pendidikan', icon: Briefcase },
@@ -1009,7 +1009,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
                     isActive
                       ? 'bg-violet-600 text-white shadow-md shadow-violet-950/40'
-                      : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                      : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -1023,8 +1023,8 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
           {activeTab === 'demografi' && individualStats && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               {/* Donut Gender */}
-              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md lg:col-span-1">
-                <h4 className="text-xs font-bold text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md lg:col-span-1">
+                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
                   <Users className="w-4 h-4 text-blue-400" /> Distribusi Jenis Kelamin
                 </h4>
                 <div className="h-52">
@@ -1052,8 +1052,8 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
               </div>
 
               {/* Status Stunting & Wasting */}
-              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md lg:col-span-1">
-                <h4 className="text-xs font-bold text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md lg:col-span-1">
+                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
                   <HeartPulse className="w-4 h-4 text-rose-400" /> Status Kondisi Gizi
                 </h4>
                 <div className="space-y-3 mt-4">
@@ -1067,7 +1067,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                         <span className={`text-[11px] font-bold ${item.textColor}`}>{item.label}</span>
                         <span className={`text-[11px] font-mono font-bold ${item.textColor}`}>{item.count.toLocaleString('id-ID')} <span className="text-slate-500">({item.pct}%)</span></span>
                       </div>
-                      <div className="h-2 rounded-full bg-slate-800">
+                      <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800">
                         <div className={`h-2 rounded-full ${item.color} transition-all`} style={{ width: `${Math.min(parseFloat(item.pct), 100)}%` }} />
                       </div>
                     </div>
@@ -1079,8 +1079,8 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
               </div>
 
               {/* Status Pekerjaan KPI */}
-              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md lg:col-span-1">
-                <h4 className="text-xs font-bold text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md lg:col-span-1">
+                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
                   <Briefcase className="w-4 h-4 text-teal-400" /> Partisipasi Angkatan Kerja
                 </h4>
                 <div className="h-52">
@@ -1107,14 +1107,14 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
           {activeTab === 'pekerjaan' && individualStats && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Status Bekerja Bar */}
-              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
-                <h4 className="text-xs font-bold text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
+                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
                   <Briefcase className="w-4 h-4 text-teal-400" /> Proporsi Status Bekerja
                 </h4>
                 <div className="space-y-4 mt-2">
                   {individualStats.workData.map((w, i) => {
                     const pct = ((w.count / (individualStats.totalIndividu || 1)) * 100).toFixed(1);
-                    const colors = ['text-teal-400 bg-teal-500/10 border-teal-500/20', 'text-slate-400 bg-slate-800 border-slate-700'];
+                    const colors = ['text-teal-400 bg-teal-500/10 border-teal-500/20', 'text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'];
                     const barColors = ['bg-teal-500', 'bg-slate-600'];
                     return (
                       <div key={i}>
@@ -1122,9 +1122,9 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                           <div className={`flex items-center gap-2 px-2.5 py-1 rounded-lg border text-[11px] font-bold ${colors[i]}`}>
                             <span>{w.name}</span>
                           </div>
-                          <span className="text-sm font-extrabold text-white">{w.count.toLocaleString('id-ID')} <span className="text-xs text-slate-500">({pct}%)</span></span>
+                          <span className="text-sm font-extrabold text-slate-900 dark:text-white">{w.count.toLocaleString('id-ID')} <span className="text-xs text-slate-500">({pct}%)</span></span>
                         </div>
-                        <div className="h-3 rounded-full bg-slate-800">
+                        <div className="h-3 rounded-full bg-slate-200 dark:bg-slate-800">
                           <div className={`h-3 rounded-full ${barColors[i]} transition-all`} style={{ width: `${pct}%` }} />
                         </div>
                       </div>
@@ -1148,8 +1148,8 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
               </div>
 
               {/* Penyakit Kronis Top 10 */}
-              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
-                <h4 className="text-xs font-bold text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
+                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
                   <Activity className="w-4 h-4 text-violet-400" /> Penyakit Kronis Terdeteksi (Top 10)
                 </h4>
                 <div className="h-64">
@@ -1171,8 +1171,8 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
           {activeTab === 'kesehatan' && individualStats && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Penyakit Kronis Bar Chart */}
-              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
-                <h4 className="text-xs font-bold text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
+                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
                   <Activity className="w-4 h-4 text-violet-400" /> Prevalensi Penyakit Kronis (Top 10)
                 </h4>
                 <div className="h-72">
@@ -1189,8 +1189,8 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
               </div>
 
               {/* Stunting & Wasting Detail */}
-              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
-                <h4 className="text-xs font-bold text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
+                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
                   <HeartPulse className="w-4 h-4 text-rose-400" /> Situasi Gizi Balita
                 </h4>
                 <div className="space-y-4 mt-2">
@@ -1203,14 +1203,14 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                       <div className="flex justify-between items-start">
                         <div>
                           <p className={`text-sm font-extrabold text-${item.color}-400`}>{item.label}</p>
-                          <p className="text-[10px] text-slate-400 mt-0.5">{item.desc}</p>
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{item.desc}</p>
                         </div>
                         <div className="text-right">
                           <p className={`text-2xl font-extrabold text-${item.color}-300`}>{item.count.toLocaleString('id-ID')}</p>
                           <p className={`text-[10px] font-bold text-${item.color}-400`}>{item.pct}%</p>
                         </div>
                       </div>
-                      <div className="h-1.5 rounded-full bg-slate-800 mt-3">
+                      <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 mt-3">
                         <div className={`h-1.5 rounded-full bg-${item.color}-500`} style={{ width: `${Math.min(parseFloat(item.pct), 100)}%` }} />
                       </div>
                     </div>
@@ -1224,8 +1224,8 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
           {activeTab === 'sebaran' && individualStats && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Bar Chart sebaran */}
-              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
-                <h4 className="text-xs font-bold text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
+                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
                   <Home className="w-4 h-4 text-emerald-400" /> Jumlah Individu per Kecamatan (KTP)
                 </h4>
                 <div className="h-72">
@@ -1242,8 +1242,8 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
               </div>
 
               {/* Ranking List */}
-              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
-                <h4 className="text-xs font-bold text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
+                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-100 uppercase tracking-wider mb-4 flex items-center gap-2">
                   <Layers className="w-4 h-4 text-cyan-400" /> Peringkat Kecamatan (Jumlah Individu DTSEN)
                 </h4>
                 <div className="space-y-2 overflow-y-auto max-h-72">
@@ -1252,13 +1252,13 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                     .map((kec, i) => {
                       const maxCount = Math.max(...individualStats.kecKtpData.map(k => k.count));
                       const pct = ((kec.count / maxCount) * 100).toFixed(0);
-                      const rankColors = ['text-amber-400', 'text-slate-300', 'text-amber-600'];
+                      const rankColors = ['text-amber-500 dark:text-amber-400', 'text-slate-500 dark:text-slate-400 dark:text-slate-300', 'text-amber-700 dark:text-amber-600'];
                       return (
-                        <div key={kec.name} className="flex items-center gap-3 p-2 rounded-xl bg-slate-800/60 border border-slate-700/50 hover:border-emerald-500/30 transition">
+                        <div key={kec.name} className="flex items-center gap-3 p-2 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/50 hover:border-emerald-500/30 transition">
                           <span className={`text-xs font-extrabold w-6 text-center ${i < 3 ? rankColors[i] : 'text-slate-500'}`}>#{i + 1}</span>
                           <div className="flex-1 min-w-0">
-                            <p className="text-xs font-bold text-slate-200 truncate">{kec.name}</p>
-                            <div className="h-1.5 rounded-full bg-slate-700 mt-1">
+                            <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">{kec.name}</p>
+                            <div className="h-1.5 rounded-full bg-slate-300 dark:bg-slate-700 mt-1">
                               <div className="h-1.5 rounded-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} />
                             </div>
                           </div>
@@ -1279,7 +1279,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
           <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
               <div className="relative flex-1 sm:w-64">
-                <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                <Search className="w-4 h-4 absolute left-3 top-3 text-slate-500 dark:text-slate-400" />
                 <input
                   type="text"
                   placeholder={mode === 'household' ? "Cari Nama KK / No. KK / Desa..." : "Cari Nama / NIK / No. KK / Desa..."}
@@ -1376,7 +1376,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                           <td className="p-3">
                             {r.pbi_nas === '1' ? <span className="text-teal-600 dark:text-teal-400 font-bold">PBI APBN</span> :
                              r.pbi_pemda === '1' ? <span className="text-blue-600 dark:text-blue-400 font-bold">PBI APBD</span> :
-                             <span className="text-slate-400">Non-PBI</span>}
+                             <span className="text-slate-500 dark:text-slate-400">Non-PBI</span>}
                           </td>
                           <td className="p-3 text-[11px]">{METADATA_DICTIONARIES.sumber_air_minum_utama[parseInt(r.sumber_air_minum_utama, 10)] || r.sumber_air_minum_utama}</td>
                           <td className="p-3 text-[11px]">{METADATA_DICTIONARIES.jenis_lantai_terluas[parseInt(r.jenis_lantai_terluas, 10)] || r.jenis_lantai_terluas}</td>
@@ -1387,7 +1387,7 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                     paginatedRows.map((r, i) => (
                       <tr key={i} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition text-[11px]">
                         <td className="p-3 font-mono font-bold text-emerald-600 dark:text-emerald-400">{r.nomor_induk_kependudukan}</td>
-                        <td className="p-3 font-mono text-slate-400">{r.nomor_kartu_keluarga}</td>
+                        <td className="p-3 font-mono text-slate-500 dark:text-slate-400">{r.nomor_kartu_keluarga}</td>
                         <td className="p-3 font-bold text-slate-900 dark:text-white">{r.nama}</td>
                         <td className="p-3">{METADATA_DICTIONARIES.status_hubungan_keluarga?.[parseInt(r.status_hubungan_keluarga, 10)] || r.status_hubungan_keluarga}</td>
                         <td className="p-3">{r.jenis_kelamin === '1' ? 'Laki-laki' : 'Perempuan'}</td>
@@ -1397,12 +1397,12 @@ export default function DtsenAnalyticsView({ darkMode, defaultMode = 'household'
                         <td className="p-3">
                           {r.kondisi_gizi === '2' ? <span className="text-rose-500 font-bold">Stunting</span> :
                            r.kondisi_gizi === '1' ? <span className="text-amber-500 font-bold">Wasting</span> :
-                           <span className="text-slate-400">Normal</span>}
+                           <span className="text-slate-500 dark:text-slate-400">Normal</span>}
                         </td>
                         <td className="p-3">
                           {r.pbi_nas === '1' ? <span className="text-teal-600 dark:text-teal-400 font-bold">PBI APBN</span> :
                            r.pbi_pemda === '1' ? <span className="text-blue-600 dark:text-blue-400 font-bold">PBI APBD</span> :
-                           <span className="text-slate-400">Non-PBI</span>}
+                           <span className="text-slate-500 dark:text-slate-400">Non-PBI</span>}
                         </td>
                         <td className="p-3 font-semibold">{r.kecamatan_ktp}</td>
                         <td className="p-3 text-slate-500 dark:text-slate-400">{r.kelurahan_desa_ktp}</td>

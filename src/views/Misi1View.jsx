@@ -160,7 +160,7 @@ export default function Misi1View({ darkMode, onNavigate }) {
         <h3 className="text-sm font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
           <Target className="w-4 h-4 text-blue-500" />
           Indikator Ketercapaian Utama
-          <span className="text-[9px] font-bold text-slate-400">(Tujuan Misi 1)</span>
+          <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400">(Tujuan Misi 1)</span>
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {data.indikatorUtama.map((ind, idx) => {
@@ -179,7 +179,7 @@ export default function Misi1View({ darkMode, onNavigate }) {
                     <p className={`text-lg font-black ${getCapaianColor(capaian)}`}>
                       {capaian}%
                     </p>
-                    <p className="text-[9px] text-slate-400">Capaian Target 2025</p>
+                    <p className="text-[9px] text-slate-500 dark:text-slate-400">Capaian Target 2025</p>
                   </div>
                 </div>
 
@@ -244,7 +244,7 @@ export default function Misi1View({ darkMode, onNavigate }) {
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
-                <div className="flex items-center gap-2 text-[8px] text-slate-400 mt-1 justify-center">
+                <div className="flex items-center gap-2 text-[8px] text-slate-500 dark:text-slate-400 mt-1 justify-center">
                   <span className="flex items-center gap-1"><span className="w-2 h-0.5 rounded" style={{ backgroundColor: ind.color }} /> Target RPJMD</span>
                   <span className="flex items-center gap-1"><span className="w-4 h-0 border-t border-dashed border-amber-500" /> Realisasi Terakhir</span>
                 </div>
@@ -319,15 +319,15 @@ export default function Misi1View({ darkMode, onNavigate }) {
                         {/* Quick KPI */}
                         <div className="flex items-center gap-2 text-[9px] mb-2">
                           <div className="flex-1 text-center p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60">
-                            <p className="text-[7px] text-slate-400">Realisasi</p>
+                            <p className="text-[7px] text-slate-500 dark:text-slate-400">Realisasi</p>
                             <p className="font-extrabold text-slate-900 dark:text-white">{ind.realisasi}</p>
                           </div>
                           <div className="flex-1 text-center p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60">
-                            <p className="text-[7px] text-slate-400">2025</p>
+                            <p className="text-[7px] text-slate-500 dark:text-slate-400">2025</p>
                             <p className="font-extrabold" style={{ color: ind.color }}>{ind.target[0].nilai}</p>
                           </div>
                           <div className="flex-1 text-center p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60">
-                            <p className="text-[7px] text-slate-400">2030</p>
+                            <p className="text-[7px] text-slate-500 dark:text-slate-400">2030</p>
                             <p className="font-extrabold text-blue-600 dark:text-blue-400">{ind.target[5].nilai}</p>
                           </div>
                         </div>
@@ -403,7 +403,7 @@ export default function Misi1View({ darkMode, onNavigate }) {
                           </div>
                         )}
 
-                        <p className="text-[7px] text-slate-400 text-center mt-1">
+                        <p className="text-[7px] text-slate-500 dark:text-slate-400 text-center mt-1">
                           {selectedChart === `${sasaran.id}-${idx}` ? 'Klik untuk tutup detail' : 'Klik untuk buka detail'}
                         </p>
                       </div>
@@ -423,7 +423,7 @@ export default function Misi1View({ darkMode, onNavigate }) {
             <BarChart3 className="w-4 h-4 text-blue-400" />
             Tabel Target RPJMD 2025–2030 — Misi 1
           </h3>
-          <span className="text-[9px] font-bold text-slate-400">
+          <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400">
             {allIndicators.length} Indikator
           </span>
         </div>
@@ -455,7 +455,7 @@ export default function Misi1View({ darkMode, onNavigate }) {
                 const capaian = getCapaian(ind);
                 return (
                   <tr key={`u-${idx}`} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition">
-                    <td className="px-3 py-2 font-bold text-slate-400">{idx + 1}</td>
+                    <td className="px-3 py-2 font-bold text-slate-500 dark:text-slate-400">{idx + 1}</td>
                     <td className="px-3 py-2 font-bold text-slate-900 dark:text-white">{ind.nama}</td>
                     <td className="px-3 py-2 text-center text-slate-500">{ind.satuan}</td>
                     <td className="px-3 py-2 text-center font-extrabold text-amber-600 dark:text-amber-400">{ind.realisasi}</td>
@@ -489,7 +489,7 @@ export default function Misi1View({ darkMode, onNavigate }) {
                     const globalIdx = data.indikatorUtama.length + data.sasaran.slice(0, sIdx).reduce((sum, s) => sum + s.indikator.length, 0) + idx + 1;
                     return (
                       <tr key={`s-${sIdx}-${idx}`} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition">
-                        <td className="px-3 py-2 font-bold text-slate-400">{globalIdx}</td>
+                        <td className="px-3 py-2 font-bold text-slate-500 dark:text-slate-400">{globalIdx}</td>
                         <td className="px-3 py-2 font-semibold text-slate-800 dark:text-slate-200">{ind.nama}</td>
                         <td className="px-3 py-2 text-center text-slate-500">{ind.satuan}</td>
                         <td className="px-3 py-2 text-center font-extrabold text-amber-600 dark:text-amber-400">{ind.realisasi}</td>
@@ -517,7 +517,7 @@ export default function Misi1View({ darkMode, onNavigate }) {
       </div>
 
       {/* Footer Source */}
-      <div className="text-center text-[9px] text-slate-400 dark:text-slate-500 py-2">
+      <div className="text-center text-[9px] text-slate-500 dark:text-slate-400 dark:text-slate-500 py-2">
         Sumber Data: RPJMD Kabupaten Hulu Sungai Tengah 2025–2030 · Diskominfo SP HST
       </div>
     </div>
