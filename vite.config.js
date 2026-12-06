@@ -1,7 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseEnv } from 'node:util';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
-const API_ROUTES = new Set(['chat', 'login', 'logout', 'session']);
+const API_ROUTES = new Set(['berita', 'chat', 'indikator-makro', 'login', 'logout', 'session']);
 const MAX_BODY_BYTES = 1024 * 1024;
 
 // Menjalankan fungsi di /api/* (yang sama dengan produksi di Vercel) saat `pnpm dev`,
@@ -11,8 +14,23 @@ function apiDevPlugin() {
     name: 'api-dev',
     configResolved(config) {
       // Fungsi API membaca process.env, seperti di Vercel. Nilai yang sudah ada tidak ditimpa.
-      const env = loadEnv(config.mode, process.cwd(), '');
-      for (const [key, value] of Object.entries(env)) {
+      // Pakai parseEnv (tanpa ekspansi $) agar hash "scrypt$salt$hash" di AUTH_USERS tidak rusak.
+      const envFiles = [
+        '.env',
+        '.env.local',
+        `.env.${config.mode}`,
+        `.env.${config.mode}.local`,
+      ];
+      const merged = {};
+      for (const file of envFiles) {
+        const fullPath = path.join(process.cwd(), file);
+        if (!fs.existsSync(fullPath)) continue;
+        const parsed = typeof parseEnv === 'function'
+          ? parseEnv(fs.readFileSync(fullPath, 'utf8'))
+          : loadEnv(config.mode, process.cwd(), '');
+        Object.assign(merged, parsed);
+      }
+      for (const [key, value] of Object.entries(merged)) {
         if (process.env[key] === undefined) process.env[key] = value;
       }
     },
@@ -36,7 +54,7 @@ function apiDevPlugin() {
         };
 
         try {
-          if (req.method === 'POST') {
+          if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
             let raw = '';
             for await (const chunk of req) {
               raw += chunk;

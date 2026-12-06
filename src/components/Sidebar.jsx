@@ -11,7 +11,8 @@ import {
   ChevronUp,
   X,
   ShieldCheck,
-  ShoppingBag
+  ShoppingBag,
+  Newspaper
 } from 'lucide-react';
 
 // `short` = label singkat untuk rail (lanskap). Badge ditampilkan sebagai titik di rail.
@@ -64,7 +65,8 @@ const MENU_ITEMS = [
       { id: 'apbd-pendapatan', label: 'Realisasi Pendapatan OPD' }
     ]
   },
-  { id: '112', label: 'Pengaduan & 112', short: '112', icon: PhoneCall, type: 'link', badge: 'Live' }
+  { id: '112', label: 'Pengaduan & 112', short: '112', icon: PhoneCall, type: 'link', badge: 'Live' },
+  { id: 'berita', label: 'Pemantauan Berita', short: 'Berita', icon: Newspaper, type: 'link', badge: 'Live' }
 ];
 
 const isParentActive = (item, activeTab) => item.subItems.some((sub) => sub.id === activeTab);

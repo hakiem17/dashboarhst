@@ -11,6 +11,7 @@ const PetaAdministrasiView = lazy(() => import('./views/PetaAdministrasiView'));
 const DataStrategisView = lazy(() => import('./views/DataStrategisView'));
 const ApbdView = lazy(() => import('./views/ApbdView'));
 const Emergency112View = lazy(() => import('./views/Emergency112View'));
+const PemantauanBeritaView = lazy(() => import('./views/PemantauanBeritaView'));
 const ProfilDaerahView = lazy(() => import('./views/ProfilDaerahView'));
 const SektoralView = lazy(() => import('./views/SektoralView'));
 const TpidView = lazy(() => import('./views/TpidView'));
@@ -115,7 +116,13 @@ export default function App() {
         return <Misi4View darkMode={darkMode} onNavigate={setActiveTab} />;
       case 'misi-bupati':
       case 'strategis':
-        return <DataStrategisView darkMode={darkMode} />;
+        return (
+          <DataStrategisView
+            darkMode={darkMode}
+            currentUser={currentUser}
+            onUnauthorized={endSession}
+          />
+        );
       case 'tpid-harga':
       case 'tpid-inflasi':
         return <TpidView activeSubView={activeTab} darkMode={darkMode} />;
@@ -125,6 +132,8 @@ export default function App() {
         return <ApbdView activeSubView={activeTab} activeYear={activeYear} />;
       case '112':
         return <Emergency112View />;
+      case 'berita':
+        return <PemantauanBeritaView onUnauthorized={endSession} />;
       case 'profil':
         return <ProfilDaerahView />;
       case 'sektoral':

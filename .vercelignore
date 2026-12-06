@@ -1,0 +1,10 @@
+# File sumber & pengembangan lokal yang tidak diperlukan di produksi Vercel
+Batas Wilayah/
+docs/
+scripts/
+.claude/
+CLAUDE.md
+.DS_Store
+.env
+.env.*
+!.env.example

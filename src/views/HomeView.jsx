@@ -38,13 +38,14 @@ import {
   CartesianGrid,
 } from 'recharts';
 import { getDataTahun, formatRupiahRingkas, formatPersen } from '../data/dataTahun';
+import { useBeritaHst, formatTanggalBerita } from '../lib/useBeritaHst';
+import { useIndikatorMakro } from '../lib/useIndikatorMakro';
 import {
   hstInfo,
   totalPenduduk,
   pengaduanData,
   hargaPanganData,
   inflasiData,
-  beritaTerkini,
   misiBupatiData,
 } from '../data/mockData';
 
@@ -165,11 +166,14 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode, active
   const [showInflasiModal, setShowInflasiModal] = React.useState(false);
   const [showAllKpi, setShowAllKpi] = React.useState(false);
   const wall = useWallMode();
+  const { items: beritaItems } = useBeritaHst({ autoPoll: true });
+  const { homeCards, latestYear } = useIndikatorMakro();
 
   const fmt = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
   const dataTahun = getDataTahun(activeYear);
-  const indikatorMakro = dataTahun.indikatorMakro;
+  const indikatorMakro = homeCards.length ? homeCards : dataTahun.indikatorMakro;
+  const tahunIndikator = latestYear || dataTahun.tahunIndikatorMakro;
   const apbd = dataTahun.apbd;
 
   // Kartu APBD: dari data APBD tahun aktif (sama dengan halaman APBD), tanpa angka tambahan
@@ -201,7 +205,7 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode, active
         <div className="flex items-center justify-between mb-2 wall:mb-1">
           <div className="wall:flex wall:items-baseline wall:gap-3">
             <h2 className="text-base font-extrabold text-slate-900 dark:text-white">Indikator Makro Daerah</h2>
-            <p className="text-xs text-slate-600 dark:text-slate-400">Realisasi terakhir yang tersedia: tahun {dataTahun.tahunIndikatorMakro}</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400">Realisasi terakhir yang tersedia: tahun {tahunIndikator}</p>
           </div>
           <button
             type="button"
@@ -518,24 +522,36 @@ export default function HomeView({ onNavigate, onOpenAiCopilot, darkMode, active
 
       {/* ===== BARIS 5: Berita Terkini (geser dengan jari) + jam ===== */}
       <section aria-label="Berita terkini" className="dashboard-card rounded-2xl overflow-hidden flex items-center px-4 py-2 gap-4 wall:col-span-3 wall:row-start-4">
-        <div className="hidden sm:flex items-center gap-2 text-blue-700 dark:text-blue-400 font-extrabold text-sm uppercase shrink-0 border-r border-slate-200 dark:border-slate-700/50 pr-4">
-          <Newspaper className="w-5 h-5" /> Berita Terkini
-        </div>
+        <button
+          type="button"
+          onClick={() => onNavigate('berita')}
+          className="press hidden sm:flex items-center gap-2 min-h-11 text-blue-700 dark:text-blue-400 hover:text-emerald-600 dark:hover:text-emerald-400 font-extrabold text-sm uppercase shrink-0 border-r border-slate-200 dark:border-slate-700/50 pr-4 transition"
+        >
+          <Newspaper className="w-5 h-5" /> Berita Terkini <ChevronRight className="w-4 h-4" />
+        </button>
         <div className="flex-1 min-w-0 overflow-x-auto snap-x">
           <div className="flex w-max gap-6">
-            {beritaTerkini.map((item) => (
-              <div key={item.id} className="snap-start flex items-center gap-3 shrink-0 min-h-11">
+            {beritaItems.slice(0, 8).map((item) => (
+              <button
+                type="button"
+                key={item.id}
+                onClick={() => onNavigate('berita')}
+                className="press snap-start flex items-center gap-3 shrink-0 min-h-11 text-left"
+              >
                 <img
-                  src={item.thumbnail}
+                  src={item.thumbnailUrl}
                   alt=""
+                  referrerPolicy="no-referrer"
                   className="w-9 h-9 rounded-lg object-cover shrink-0"
-                  onError={(e) => { e.target.onerror = null; e.target.src = `https://placehold.co/64x64/1e3a5f/ffffff?text=${item.id}`; }}
+                  onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/64x64/1e3a5f/ffffff?text=IG'; }}
                 />
-                <span className="text-sm font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">
-                  {item.judul}
+                <span className="text-sm font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap max-w-[320px] truncate">
+                  {item.title}
                 </span>
-                <span className="text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">· {item.tanggal}</span>
-              </div>
+                <span className="text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                  · {formatTanggalBerita(item.timestamp)}
+                </span>
+              </button>
             ))}
           </div>
         </div>
