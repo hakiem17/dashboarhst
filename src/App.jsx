@@ -1,21 +1,29 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 import HomeView from './views/HomeView';
-import PetaAdministrasiView from './views/PetaAdministrasiView';
-import DataStrategisView from './views/DataStrategisView';
-import ApbdView from './views/ApbdView';
-import Emergency112View from './views/Emergency112View';
-import ProfilDaerahView from './views/ProfilDaerahView';
-import SektoralView from './views/SektoralView';
 import AiCopilotModal from './components/AiCopilotModal';
-import TpidView from './views/TpidView';
-import Misi1View from './views/Misi1View';
-import Misi2View from './views/Misi2View';
-import Misi3View from './views/Misi3View';
-import Misi4View from './views/Misi4View';
 import LoginView from './views/LoginView';
 import { TAHUN_AKTIF_DEFAULT } from './data/dataTahun';
+
+// Halaman selain Home dimuat saat dibuka agar muatan awal kecil (peta dan grafik cukup besar)
+const PetaAdministrasiView = lazy(() => import('./views/PetaAdministrasiView'));
+const DataStrategisView = lazy(() => import('./views/DataStrategisView'));
+const ApbdView = lazy(() => import('./views/ApbdView'));
+const Emergency112View = lazy(() => import('./views/Emergency112View'));
+const ProfilDaerahView = lazy(() => import('./views/ProfilDaerahView'));
+const SektoralView = lazy(() => import('./views/SektoralView'));
+const TpidView = lazy(() => import('./views/TpidView'));
+const Misi1View = lazy(() => import('./views/Misi1View'));
+const Misi2View = lazy(() => import('./views/Misi2View'));
+const Misi3View = lazy(() => import('./views/Misi3View'));
+const Misi4View = lazy(() => import('./views/Misi4View'));
+
+const PageFallback = () => (
+  <div className="py-24 text-center text-sm text-slate-500 dark:text-slate-400" role="status">
+    Memuat halaman…
+  </div>
+);
 
 // true bila layar selebar tablet lanskap (>=1024px): sidebar tampil sebagai rail
 function useIsLandscapeTablet() {
@@ -170,7 +178,9 @@ export default function App() {
         {/* Dynamic Content View Area: selalu bisa di-scroll (tablet) */}
         <main className={`flex-1 min-w-0 overflow-y-auto p-3 sm:p-4 lg:p-6 pb-[max(1rem,env(safe-area-inset-bottom))] ${isHomeTab ? 'wall:overflow-hidden wall:p-4' : ''}`}>
           <div className={`max-w-[1400px] mx-auto w-full ${isHomeTab ? 'wall:max-w-none wall:h-full' : ''}`}>
-            {renderActiveView()}
+            <Suspense fallback={<PageFallback />}>
+              {renderActiveView()}
+            </Suspense>
           </div>
         </main>
 

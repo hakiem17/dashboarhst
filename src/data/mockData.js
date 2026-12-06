@@ -1,5 +1,4 @@
 // Data Komprehensif Satu Data Kabupaten Hulu Sungai Tengah (#HST_MURAKATA)
-import { hstKabupatenBoundary as shpHstBoundary, kecamatanPolygonData } from './hstBoundaryData.js';
 
 export const hstInfo = {
   nama: "Kabupaten Hulu Sungai Tengah",
@@ -163,7 +162,6 @@ export const kecamatanList = [
     kategori: "Pusat Perkotaan",
     statusData: "100% Terverifikasi",
     color: "#93c5fd",
-    polygon: kecamatanPolygonData["Barabai"] || []
   },
   {
     id: 2,
@@ -180,7 +178,6 @@ export const kecamatanList = [
     kategori: "Pariwisata & Pertanian",
     statusData: "98% Terverifikasi",
     color: "#fdba74",
-    polygon: kecamatanPolygonData["Batu Benawa"] || []
   },
   {
     id: 3,
@@ -197,7 +194,6 @@ export const kecamatanList = [
     kategori: "Pegunungan & Ekowisata",
     statusData: "95% Terverifikasi",
     color: "#d8b4fe",
-    polygon: kecamatanPolygonData["Hantakan"] || []
   },
   {
     id: 4,
@@ -214,7 +210,6 @@ export const kecamatanList = [
     kategori: "Perkebunan & Pertanian",
     statusData: "96% Terverifikasi",
     color: "#fed7aa",
-    polygon: kecamatanPolygonData["Haruyan"] || []
   },
   {
     id: 5,
@@ -231,7 +226,6 @@ export const kecamatanList = [
     kategori: "Perdagangan & Transit",
     statusData: "99% Terverifikasi",
     color: "#fda4af",
-    polygon: kecamatanPolygonData["Labuan Amas Selatan"] || []
   },
   {
     id: 6,
@@ -248,7 +242,6 @@ export const kecamatanList = [
     kategori: "Pertanian & Perikanan Rawa",
     statusData: "94% Terverifikasi",
     color: "#bef264",
-    polygon: kecamatanPolygonData["Labuan Amas Utara"] || []
   },
   {
     id: 7,
@@ -265,7 +258,6 @@ export const kecamatanList = [
     kategori: "Pertanian & Hortikultura",
     statusData: "97% Terverifikasi",
     color: "#99f6e4",
-    polygon: kecamatanPolygonData["Batang Alai Selatan"] || []
   },
   {
     id: 8,
@@ -282,7 +274,6 @@ export const kecamatanList = [
     kategori: "Konservasi & Adat Meratus",
     statusData: "91% Terverifikasi",
     color: "#fde68a",
-    polygon: kecamatanPolygonData["Batang Alai Timur"] || []
   },
   {
     id: 9,
@@ -299,7 +290,6 @@ export const kecamatanList = [
     kategori: "Lumbung Padi Utama",
     statusData: "98% Terverifikasi",
     color: "#86efac",
-    polygon: kecamatanPolygonData["Batang Alai Utara"] || []
   },
   {
     id: 10,
@@ -316,7 +306,6 @@ export const kecamatanList = [
     kategori: "Perkebunan & Peternakan",
     statusData: "95% Terverifikasi",
     color: "#a5f3fc",
-    polygon: kecamatanPolygonData["Limpasu"] || []
   },
   {
     id: 11,
@@ -333,12 +322,9 @@ export const kecamatanList = [
     kategori: "Pertanian & Kerajinan Rakyat",
     statusData: "97% Terverifikasi",
     color: "#fecdd3",
-    polygon: kecamatanPolygonData["Pandawan"] || []
   }
 ];
 
-// Official Boundary of Kabupaten Hulu Sungai Tengah from ADMINISTRASI_AR.shp
-export const hstKabupatenBoundary = shpHstBoundary;
 
 // Official 37 Perangkat Daerah (PD / OPD) Kabupaten Hulu Sungai Tengah
 export const hstOpds = [

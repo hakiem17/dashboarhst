@@ -61,6 +61,19 @@ function apiDevPlugin() {
 
 export default defineConfig({
   plugins: [react(), apiDevPlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        // Pustaka besar dipisah agar di-cache terpisah dan hanya dimuat halaman yang memakainya
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          if (/node_modules\/(recharts|d3-[^/]+|victory-vendor)\//.test(id)) return 'charts';
+          if (/node_modules\/(leaflet|react-leaflet|@react-leaflet)\//.test(id)) return 'maps';
+          return undefined;
+        },
+      },
+    },
+  },
   server: {
     port: 3000,
     open: false

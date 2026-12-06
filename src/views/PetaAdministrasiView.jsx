@@ -13,7 +13,7 @@ import {
   CheckCircle2,
   Navigation
 } from 'lucide-react';
-import { kecamatanList, hstKabupatenBoundary, hstInfo } from '../data/mockData';
+import { kecamatanList, hstInfo } from '../data/mockData';
 import { hstGeoJsonData } from '../data/hstBoundaryData.js';
 import L from 'leaflet';
 import TouchMap from '../components/TouchMap';
