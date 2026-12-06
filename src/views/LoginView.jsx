@@ -11,8 +11,10 @@ import {
   Database,
   BarChart3,
   TrendingUp,
-  Map
+  Map,
+  Fingerprint
 } from 'lucide-react';
+import { isPasskeySupported, loginWithPasskey } from '../lib/passkeyClient';
 
 const STATS = [
   { icon: BarChart3, label: '266.854', sub: 'Penduduk Kab. HST', color: 'text-emerald-400' },
@@ -25,6 +27,9 @@ export default function LoginView({ onLoginSuccess }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
+  const [passkeySupported, setPasskeySupported] = useState(false);
+  const [passkeyLoading, setPasskeyLoading] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -40,6 +45,26 @@ export default function LoginView({ onLoginSuccess }) {
     return () => clearInterval(t);
   }, []);
 
+  useEffect(() => {
+    isPasskeySupported().then(setPasskeySupported);
+  }, []);
+
+  const handlePasskeyLogin = async () => {
+    setPasskeyLoading(true);
+    setError('');
+    try {
+      const user = await loginWithPasskey({ rememberMe });
+      if (user) {
+        onLoginSuccess(user);
+        return;
+      }
+      setError('Gagal masuk dengan sidik jari.');
+    } catch (err) {
+      setError(err.message || 'Gagal masuk dengan sidik jari.');
+    }
+    setPasskeyLoading(false);
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
     if (!username || !password) {
@@ -53,7 +78,7 @@ export default function LoginView({ onLoginSuccess }) {
       const res = await fetch('/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ username, password, rememberMe }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.user) {
@@ -208,11 +233,11 @@ export default function LoginView({ onLoginSuccess }) {
             )}
 
             {/* Form */}
-            <form onSubmit={handleLogin} className="space-y-5" autoComplete="off">
+            <form onSubmit={handleLogin} className="space-y-5" autoComplete="on">
 
               {/* Username */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Username</label>
+                <label htmlFor="login-username" className="text-xs font-bold text-slate-400 uppercase tracking-wider">Username</label>
                 <div className="relative">
                   <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500">
                     <User className="w-4 h-4" />
@@ -220,6 +245,8 @@ export default function LoginView({ onLoginSuccess }) {
                   <input
                     type="text"
                     id="login-username"
+                    name="username"
+                    autoComplete="username"
                     value={username}
                     onChange={e => { setUsername(e.target.value); setError(''); }}
                     placeholder="Masukkan username..."
@@ -231,7 +258,7 @@ export default function LoginView({ onLoginSuccess }) {
 
               {/* Password */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Password</label>
+                <label htmlFor="login-password" className="text-xs font-bold text-slate-400 uppercase tracking-wider">Password</label>
                 <div className="relative">
                   <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500">
                     <Lock className="w-4 h-4" />
@@ -239,6 +266,8 @@ export default function LoginView({ onLoginSuccess }) {
                   <input
                     type={showPassword ? 'text' : 'password'}
                     id="login-password"
+                    name="password"
+                    autoComplete="current-password"
                     value={password}
                     onChange={e => { setPassword(e.target.value); setError(''); }}
                     placeholder="Masukkan password..."
@@ -248,19 +277,32 @@ export default function LoginView({ onLoginSuccess }) {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition"
+                    aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 min-h-11 min-w-11 flex items-center justify-center text-slate-500 hover:text-slate-300 transition"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
 
+              {/* Ingat Saya (30 hari) */}
+              <label className="flex items-center gap-3 min-h-11 cursor-pointer select-none text-xs text-slate-300">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  disabled={loading}
+                  className="w-5 h-5 rounded accent-emerald-500 cursor-pointer"
+                />
+                <span>Tetap masuk di perangkat ini (30 hari)</span>
+              </label>
+
               {/* Submit Button */}
               <button
                 type="submit"
                 id="login-submit"
-                disabled={loading || !username || !password}
-                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-extrabold text-sm transition-all duration-200
+                disabled={loading || passkeyLoading || !username || !password}
+                className="w-full min-h-12 flex items-center justify-center gap-2 py-3.5 rounded-xl font-extrabold text-sm transition-all duration-200
                   bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400
                   text-slate-950 shadow-lg shadow-emerald-950/50 hover:shadow-emerald-500/25
                   disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
@@ -277,6 +319,38 @@ export default function LoginView({ onLoginSuccess }) {
                   </>
                 )}
               </button>
+
+              {/* Login Sidik Jari / Face ID (Passkey) */}
+              {passkeySupported && (
+                <>
+                  <div className="flex items-center gap-3 py-1">
+                    <div className="flex-1 h-px bg-slate-800" />
+                    <span className="text-xs text-slate-500 font-semibold">atau masuk tanpa password</span>
+                    <div className="flex-1 h-px bg-slate-800" />
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handlePasskeyLogin}
+                    disabled={loading || passkeyLoading}
+                    className="press w-full min-h-12 flex items-center justify-center gap-2.5 py-3.5 rounded-xl font-bold text-sm transition-all duration-200
+                      bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 hover:border-emerald-400
+                      shadow-lg shadow-emerald-950/30 disabled:opacity-50"
+                  >
+                    {passkeyLoading ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin text-emerald-400" />
+                        <span>Memindai Sidik Jari…</span>
+                      </>
+                    ) : (
+                      <>
+                        <Fingerprint className="w-5 h-5 text-emerald-400" />
+                        <span>Masuk dengan Sidik Jari / Face ID</span>
+                      </>
+                    )}
+                  </button>
+                </>
+              )}
             </form>
 
             {/* Security Note */}

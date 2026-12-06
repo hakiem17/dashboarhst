@@ -8,10 +8,12 @@ import {
   Sparkles,
   Menu,
   X,
-  LogOut
+  LogOut,
+  Fingerprint
 } from 'lucide-react';
 import { hstInfo } from '../data/mockData';
 import SegmentedControl from './SegmentedControl';
+import PasskeyModal from './PasskeyModal';
 import { TAHUN_TERSEDIA } from '../data/dataTahun';
 
 const YEAR_OPTIONS = TAHUN_TERSEDIA.map((t) => ({ value: t, label: t }));
@@ -38,6 +40,7 @@ export default function Navbar({
   onLogout
 }) {
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showPasskeyModal, setShowPasskeyModal] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS);
@@ -201,6 +204,17 @@ export default function Navbar({
             )}
           </div>
 
+          {/* Pengaturan Sidik Jari / Passkey */}
+          <button
+            type="button"
+            onClick={() => setShowPasskeyModal(true)}
+            aria-label="Atur login sidik jari"
+            title="Daftarkan / Kelola Sidik Jari"
+            className={iconButton}
+          >
+            <Fingerprint className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          </button>
+
           {/* Pengguna & keluar */}
           <div className="hidden xl:flex items-center gap-2 px-3 min-h-11 rounded-xl bg-emerald-600/10 dark:bg-emerald-600/20 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm font-medium">
             <UserCircle className="w-5 h-5" />
@@ -220,6 +234,12 @@ export default function Navbar({
       {showSearch && (
         <div className="lg:hidden px-3 sm:px-4 pb-3">{searchInput}</div>
       )}
+
+      <PasskeyModal
+        isOpen={showPasskeyModal}
+        onClose={() => setShowPasskeyModal(false)}
+        currentUser={currentUser}
+      />
     </header>
   );
 }

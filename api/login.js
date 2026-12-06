@@ -4,6 +4,8 @@ import {
   verifyCredentials,
   createSessionToken,
   setSessionCookie,
+  SESSION_TTL_SEC,
+  REMEMBER_TTL_SEC,
   isSameOrigin,
   clientIp,
   rateLimit,
@@ -30,11 +32,12 @@ export default function handler(req, res) {
     return res.status(429).json({ error: 'Terlalu banyak percobaan masuk. Coba lagi beberapa menit lagi.' });
   }
 
-  const { username, password } = req.body || {};
+  const { username, password, rememberMe } = req.body || {};
   const user = verifyCredentials(username, password);
   if (!user) return res.status(401).json({ error: 'Username atau password salah.' });
 
+  const ttlSec = rememberMe ? REMEMBER_TTL_SEC : SESSION_TTL_SEC;
   resetRateLimit(key);
-  setSessionCookie(req, res, createSessionToken(user));
+  setSessionCookie(req, res, createSessionToken(user, ttlSec), ttlSec);
   return res.status(200).json({ user });
 }

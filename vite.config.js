@@ -4,7 +4,7 @@ import { parseEnv } from 'node:util';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
-const API_ROUTES = new Set(['berita', 'chat', 'indikator-makro', 'login', 'logout', 'session']);
+const API_ROUTES = new Set(['berita', 'chat', 'indikator-makro', 'login', 'logout', 'passkey', 'session']);
 const MAX_BODY_BYTES = 1024 * 1024;
 
 // Menjalankan fungsi di /api/* (yang sama dengan produksi di Vercel) saat `pnpm dev`,

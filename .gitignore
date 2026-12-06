@@ -34,3 +34,4 @@ dist-ssr
 
 # Penyimpanan fallback lokal CRUD (produksi memakai Supabase)
 data/indikator-makro.json
+data/passkeys.json

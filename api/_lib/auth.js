@@ -9,6 +9,7 @@ import crypto from 'node:crypto';
 
 export const COOKIE_NAME = 'hst_session';
 export const SESSION_TTL_SEC = 8 * 60 * 60; // 8 jam
+export const REMEMBER_TTL_SEC = 30 * 24 * 60 * 60; // 30 hari
 
 const b64u = (buf) => Buffer.from(buf).toString('base64url');
 
@@ -67,9 +68,9 @@ export const verifyCredentials = (username, password) => {
 
 const sign = (payload, secret) => b64u(crypto.createHmac('sha256', secret).update(payload).digest());
 
-export const createSessionToken = (user) => {
+export const createSessionToken = (user, ttlSec = SESSION_TTL_SEC) => {
   const secret = getSecret();
-  const payload = b64u(JSON.stringify({ u: user.username, r: user.role, exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SEC }));
+  const payload = b64u(JSON.stringify({ u: user.username, r: user.role, exp: Math.floor(Date.now() / 1000) + ttlSec }));
   return `${payload}.${sign(payload, secret)}`;
 };
 
@@ -100,8 +101,8 @@ export const getSession = (req) => {
 
 const isHttps = (req) => req.headers['x-forwarded-proto'] === 'https' || process.env.NODE_ENV === 'production';
 
-export const setSessionCookie = (req, res, token) => {
-  const flags = ['HttpOnly', 'SameSite=Strict', 'Path=/', `Max-Age=${SESSION_TTL_SEC}`];
+export const setSessionCookie = (req, res, token, ttlSec = SESSION_TTL_SEC) => {
+  const flags = ['HttpOnly', 'SameSite=Strict', 'Path=/', `Max-Age=${ttlSec}`];
   if (isHttps(req)) flags.push('Secure');
   res.setHeader('Set-Cookie', `${COOKIE_NAME}=${token}; ${flags.join('; ')}`);
 };
