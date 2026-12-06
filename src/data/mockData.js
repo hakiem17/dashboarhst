@@ -443,37 +443,6 @@ export const emergency112Stats = {
   ]
 };
 
-export const recentActivities = [
-  {
-    id: 1,
-    opd: "Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah (Bapperida)",
-    aksi: "Memublikasikan Laporan Evaluasi RKPD Hulu Sungai Tengah 2025",
-    waktu: "10 menit yang lalu",
-    badge: "Publikasi Data"
-  },
-  {
-    id: 2,
-    opd: "Dinas Kesehatan",
-    aksi: "Mengunggah Dataset Imunisasi Anak & Posyandu Q2 2026",
-    waktu: "45 menit yang lalu",
-    badge: "eWalidata"
-  },
-  {
-    id: 3,
-    opd: "Dinas Komunikasi, Informatika, Statistik dan Persandian (Diskominfo)",
-    aksi: "Memverifikasi 14 Dataset Sektoral dari Dinas Pertanian",
-    waktu: "2 jam yang lalu",
-    badge: "Verifikasi Data"
-  },
-  {
-    id: 4,
-    opd: "Badan Pengelola Keuangan dan Pendapatan Daerah (BPKPD)",
-    aksi: "Memperbarui Data Laporan Penyerapan Realisasi APBD Juli 2026",
-    waktu: "4 jam yang lalu",
-    badge: "Keuangan APBD"
-  }
-];
-
 // Data Pengaduan Masyarakat
 export const pengaduanData = {
   total: 1248,
@@ -571,16 +540,6 @@ export const beritaTerkini = [
     tanggal: '22 Mei 2025',
     thumbnail: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=400&q=80',
   }
-];
-
-// Data Penduduk per Kecamatan (untuk peta)
-export const pendudukKecamatan = [
-  { nama: 'Kec. Batang Alai Utara', jumlah: '24.317 Jiwa' },
-  { nama: 'Kec. Labuan Amas Utara', jumlah: '25.186 Jiwa' },
-  { nama: 'Kec. Labuan Amas Selatan', jumlah: '34.671 Jiwa' },
-  { nama: 'Kec. Barabai', jumlah: '78.892 Jiwa' },
-  { nama: 'Kec. Pandawan', jumlah: '37.954 Jiwa' },
-  { nama: 'Kec. Batu Benawa', jumlah: '62.227 Jiwa' },
 ];
 
 export const totalPenduduk = {
@@ -689,33 +648,6 @@ export const indikatorMakro = [
     history: [3.85, 3.62, 3.44, 3.25, 3.04]
   }
 ];
-
-// Realisasi APBD 2025
-export const realisasiApbd = {
-  // Ringkasan Total APBD
-  totalAnggaran: 'Rp 2,15 T',
-  realisasi: 'Rp 1,00 T',
-  persenRealisasi: 46.72,
-  sisaAnggaran: 'Rp 1,15 T',
-
-  // Ringkasan Pendapatan
-  pendapatan: {
-    target: 'Rp 2,10 T',
-    realisasi: 'Rp 1,12 T',
-    persen: 53.33,
-    pad: 'Rp 185,4 M',
-    transfer: 'Rp 1,88 T'
-  },
-
-  // Ringkasan Belanja
-  belanja: {
-    pagu: 'Rp 2,15 T',
-    realisasi: 'Rp 1,00 T',
-    persen: 46.72,
-    operasi: 'Rp 650,2 M',
-    modal: 'Rp 350,8 M'
-  }
-};
 
 // Data Capaian 4 Misi Utama Bupati Kabupaten Hulu Sungai Tengah
 export const misiBupatiData = [
