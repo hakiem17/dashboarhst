@@ -156,7 +156,7 @@ export default function TpidView({ activeSubView, darkMode }) {
             {activeSubView === 'tpid-harga' ? 'Harga Harian Bahan Pokok (Bapokting)' : 'Tren Inflasi & Pengendalian TPID'}
           </h2>
         </div>
-        <div className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-450 font-semibold">
+        <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-450 font-semibold">
           <span>Dashboard</span>
           <ChevronRight className="w-3 h-3" />
           <span>Harga Pangan & TPID</span>
@@ -178,9 +178,9 @@ export default function TpidView({ activeSubView, darkMode }) {
                 <ShoppingBag className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block font-semibold">Komoditas Dipantau</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 block font-semibold">Komoditas Dipantau</span>
                 <strong className="text-base font-extrabold text-slate-800 dark:text-white block mt-0.5">{BAPOKTING_DATA.length} Bahan Pokok</strong>
-                <span className="text-[9px] text-slate-400 dark:text-slate-500">Pasar Keramat Barabai</span>
+                <span className="text-xs text-slate-400 dark:text-slate-500">Pasar Keramat Barabai</span>
               </div>
             </div>
 
@@ -189,9 +189,9 @@ export default function TpidView({ activeSubView, darkMode }) {
                 <TrendingUp className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] text-slate-555 dark:text-slate-400 block font-semibold">Kenaikan Tertinggi</span>
+                <span className="text-xs text-slate-555 dark:text-slate-400 block font-semibold">Kenaikan Tertinggi</span>
                 <strong className="text-base font-extrabold text-rose-650 dark:text-rose-400 block mt-0.5">Cabai Rawit (+6.9%)</strong>
-                <span className="text-[9px] text-rose-500 dark:text-rose-500/90 font-medium">Naik Rp4.500/Kg</span>
+                <span className="text-xs text-rose-500 dark:text-rose-500/90 font-medium">Naik Rp4.500/Kg</span>
               </div>
             </div>
 
@@ -200,9 +200,9 @@ export default function TpidView({ activeSubView, darkMode }) {
                 <TrendingDown className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] text-slate-555 dark:text-slate-400 block font-semibold">Penurunan Terbesar</span>
+                <span className="text-xs text-slate-555 dark:text-slate-400 block font-semibold">Penurunan Terbesar</span>
                 <strong className="text-base font-extrabold text-emerald-650 dark:text-emerald-400 block mt-0.5">Ayam Ras (-5.4%)</strong>
-                <span className="text-[9px] text-emerald-600 dark:text-emerald-400/90 font-medium">Turun Rp2.000/Kg</span>
+                <span className="text-xs text-emerald-600 dark:text-emerald-400/90 font-medium">Turun Rp2.000/Kg</span>
               </div>
             </div>
 
@@ -211,9 +211,9 @@ export default function TpidView({ activeSubView, darkMode }) {
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] text-slate-555 dark:text-slate-400 block font-semibold">Indeks Stok Pangan</span>
+                <span className="text-xs text-slate-555 dark:text-slate-400 block font-semibold">Indeks Stok Pangan</span>
                 <strong className="text-base font-extrabold text-emerald-650 dark:text-emerald-400 block mt-0.5">Sangat Aman</strong>
-                <span className="text-[9px] text-slate-400 dark:text-slate-500">Kecukupan Suplai 92%</span>
+                <span className="text-xs text-slate-400 dark:text-slate-500">Kecukupan Suplai 92%</span>
               </div>
             </div>
           </div>
@@ -226,14 +226,14 @@ export default function TpidView({ activeSubView, darkMode }) {
                   <History className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   Tren Harga 7 Hari Terakhir
                 </h3>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Perkembangan fluktuasi harga komoditas pokok terpilih di HST</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Perkembangan fluktuasi harga komoditas pokok terpilih di HST</p>
               </div>
 
               <div>
                 <select
                   value={selectedTrendCommodity}
                   onChange={(e) => setSelectedTrendCommodity(e.target.value)}
-                  className="px-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-850 dark:text-slate-200 focus:outline-none focus:border-emerald-500 cursor-pointer"
+                  className="min-h-11 px-3 py-1.5 text-base bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-850 dark:text-slate-200 focus:outline-none focus:border-emerald-500 cursor-pointer"
                 >
                   <option value="Cabai Rawit Hantakan (Taji)">Cabai Rawit Hantakan (Taji)</option>
                   <option value="Beras Siam Unus Lokal Barabai">Beras Siam Unus Lokal Barabai</option>
@@ -261,7 +261,7 @@ export default function TpidView({ activeSubView, darkMode }) {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <h3 className="font-bold text-sm text-slate-800 dark:text-white">Daftar Harga Eceran Bahan Pokok Kabupaten HST</h3>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Sumber Data: Dinas Perdagangan & TPID Hulu Sungai Tengah</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sumber Data: Dinas Perdagangan & TPID Hulu Sungai Tengah</p>
               </div>
 
               {/* Filters */}
@@ -273,7 +273,7 @@ export default function TpidView({ activeSubView, darkMode }) {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Cari komoditas..."
-                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-11 pl-9 pr-3 py-1.5 text-base bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
@@ -282,7 +282,7 @@ export default function TpidView({ activeSubView, darkMode }) {
                     <button
                       key={cat}
                       onClick={() => setSelectedKategori(cat)}
-                      className={`px-2.5 py-1 text-[10px] font-bold rounded-lg transition shrink-0 ${
+                      className={`press min-h-11 px-4 py-1 text-sm font-bold rounded-xl transition shrink-0 ${
                         selectedKategori === cat 
                           ? 'bg-emerald-600 text-white' 
                           : 'bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-650 dark:text-slate-455 hover:bg-slate-200 dark:hover:bg-slate-800'
@@ -298,7 +298,7 @@ export default function TpidView({ activeSubView, darkMode }) {
             <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-100 dark:bg-slate-900 text-slate-650 dark:text-slate-400 font-bold uppercase text-[10px] border-b border-slate-200 dark:border-slate-800">
+                  <tr className="bg-slate-100 dark:bg-slate-900 text-slate-650 dark:text-slate-400 font-bold uppercase text-xs border-b border-slate-200 dark:border-slate-800">
                     <th className="p-3 w-12 text-center">No</th>
                     <th className="p-3">Nama Bahan Pokok</th>
                     <th className="p-3">Satuan</th>
@@ -322,21 +322,21 @@ export default function TpidView({ activeSubView, darkMode }) {
                         <td className="p-3 text-right font-mono font-bold text-slate-800 dark:text-white">Rp{item.hargaHariIni.toLocaleString('id-ID')}</td>
                         <td className="p-3 text-center">
                           {diff > 0 ? (
-                            <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-600 dark:text-rose-350 text-[10px] font-bold border border-rose-500/30">
+                            <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-600 dark:text-rose-350 text-xs font-bold border border-rose-500/30">
                               <TrendingUp className="w-3 h-3" /> +{pct}% (Rp{diff.toLocaleString('id-ID')})
                             </span>
                           ) : diff < 0 ? (
-                            <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-350 text-[10px] font-bold border border-emerald-500/30">
+                            <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-350 text-xs font-bold border border-emerald-500/30">
                               <TrendingDown className="w-3 h-3" /> {pct}% (Rp{Math.abs(diff).toLocaleString('id-ID')})
                             </span>
                           ) : (
-                            <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-450 text-[10px] font-bold border border-slate-200 dark:border-slate-700">
+                            <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-450 text-xs font-bold border border-slate-200 dark:border-slate-700">
                               Stabil
                             </span>
                           )}
                         </td>
                         <td className="p-3 text-center">
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                          <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${
                             item.stok === 'Melimpah' 
                               ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-450 border-emerald-500/30'
                               : item.stok === 'Cukup'
@@ -373,9 +373,9 @@ export default function TpidView({ activeSubView, darkMode }) {
                 <IconInflasi className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block font-semibold">Inflasi Bulanan (m-to-m)</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 block font-semibold">Inflasi Bulanan (m-to-m)</span>
                 <strong className="text-base font-extrabold text-slate-800 dark:text-white block mt-0.5">0.24%</strong>
-                <span className="text-[9px] text-slate-400 dark:text-slate-500">Update Juni 2026</span>
+                <span className="text-xs text-slate-400 dark:text-slate-500">Update Juni 2026</span>
               </div>
             </div>
 
@@ -384,9 +384,9 @@ export default function TpidView({ activeSubView, darkMode }) {
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] text-slate-555 dark:text-slate-400 block font-semibold">Inflasi Tahunan (y-on-y)</span>
+                <span className="text-xs text-slate-555 dark:text-slate-400 block font-semibold">Inflasi Tahunan (y-on-y)</span>
                 <strong className="text-base font-extrabold text-emerald-650 dark:text-emerald-400 block mt-0.5">2.65%</strong>
-                <span className="text-[9px] text-emerald-500 dark:text-emerald-400/90 font-medium">Target APBD: &lt; 3.0%</span>
+                <span className="text-xs text-emerald-500 dark:text-emerald-400/90 font-medium">Target APBD: &lt; 3.0%</span>
               </div>
             </div>
 
@@ -395,9 +395,9 @@ export default function TpidView({ activeSubView, darkMode }) {
                 <Scale className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] text-slate-555 dark:text-slate-400 block font-semibold">Indeks Harga Konsumen</span>
+                <span className="text-xs text-slate-555 dark:text-slate-400 block font-semibold">Indeks Harga Konsumen</span>
                 <strong className="text-base font-extrabold text-slate-800 dark:text-white block mt-0.5">114.8 Point</strong>
-                <span className="text-[9px] text-slate-450">Base Year 2020</span>
+                <span className="text-xs text-slate-450">Base Year 2020</span>
               </div>
             </div>
 
@@ -406,9 +406,9 @@ export default function TpidView({ activeSubView, darkMode }) {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] text-slate-555 dark:text-slate-400 block font-semibold">Status TPID HST</span>
+                <span className="text-xs text-slate-555 dark:text-slate-400 block font-semibold">Status TPID HST</span>
                 <strong className="text-base font-extrabold text-emerald-650 dark:text-emerald-400 block mt-0.5">Terjaga (Hijau)</strong>
-                <span className="text-[9px] text-slate-400 dark:text-slate-500">Laju Kenaikan Sangat Rendah</span>
+                <span className="text-xs text-slate-400 dark:text-slate-500">Laju Kenaikan Sangat Rendah</span>
               </div>
             </div>
           </div>
@@ -419,7 +419,7 @@ export default function TpidView({ activeSubView, darkMode }) {
             <div className="p-5 rounded-2xl glass-panel border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm">
               <div>
                 <h3 className="font-bold text-sm text-slate-800 dark:text-white">Laju Inflasi Bulanan (m-to-m) HST 2026</h3>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Perkembangan fluktuasi IHK bulanan di Kabupaten Hulu Sungai Tengah</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Perkembangan fluktuasi IHK bulanan di Kabupaten Hulu Sungai Tengah</p>
               </div>
 
               <div className="h-64 w-full text-xs">
@@ -445,14 +445,14 @@ export default function TpidView({ activeSubView, darkMode }) {
             <div className="p-5 rounded-2xl glass-panel border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm">
               <div>
                 <h3 className="font-bold text-sm text-slate-800 dark:text-white">Perbandingan Inflasi Tahunan (y-on-y) Regional Kalsel</h3>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Posisi tingkat inflasi HST dibandingkan kabupaten/kota tetangga (Juni 2026)</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Posisi tingkat inflasi HST dibandingkan kabupaten/kota tetangga (Juni 2026)</p>
               </div>
 
               <div className="h-64 w-full text-xs">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={INFLASI_REGIONAL} margin={{ top: 20, right: 10, left: -20, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#334155" : "#e2e8f0"} opacity={darkMode ? 0.3 : 0.8} />
-                    <XAxis dataKey="daerah" stroke={darkMode ? "#94a3b8" : "#64748b"} fontSize={9} />
+                    <XAxis dataKey="daerah" stroke={darkMode ? "#94a3b8" : "#64748b"} fontSize={12} />
                     <YAxis stroke={darkMode ? "#94a3b8" : "#64748b"} />
                     <Tooltip contentStyle={{ backgroundColor: "#0f172a", border: "1px solid #1e293b", color: "#fff" }} />
                     <Bar dataKey="inflasi" name="Inflasi y-on-y (%)">
@@ -471,13 +471,13 @@ export default function TpidView({ activeSubView, darkMode }) {
           <div className="p-5 rounded-2xl glass-panel border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm">
             <div>
               <h3 className="font-bold text-sm text-slate-800 dark:text-white">Log Kegiatan Pengendalian Inflasi (TPID HST)</h3>
-              <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Intervensi kebijakan 4K (Ketersediaan pasokan, Keterjangkauan harga, Kelancaran distribusi, Komunikasi efektif)</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Intervensi kebijakan 4K (Ketersediaan pasokan, Keterjangkauan harga, Kelancaran distribusi, Komunikasi efektif)</p>
             </div>
 
             <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-100 dark:bg-slate-900 text-slate-650 dark:text-slate-400 font-bold uppercase text-[10px] border-b border-slate-200 dark:border-slate-800">
+                  <tr className="bg-slate-100 dark:bg-slate-900 text-slate-650 dark:text-slate-400 font-bold uppercase text-xs border-b border-slate-200 dark:border-slate-800">
                     <th className="p-3 w-12 text-center">No</th>
                     <th className="p-3">Nama Kegiatan</th>
                     <th className="p-3">Fokus Wilayah</th>
@@ -498,12 +498,12 @@ export default function TpidView({ activeSubView, darkMode }) {
                         </span>
                       </td>
                       <td className="p-3 font-semibold">
-                        <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold border border-slate-200 dark:border-slate-700 text-slate-650 dark:text-slate-400">
+                        <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-650 dark:text-slate-400">
                           {act.komoditas}
                         </span>
                       </td>
                       <td className="p-3 text-center">
-                        <span className={`inline-flex items-center gap-0.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                        <span className={`inline-flex items-center gap-0.5 px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                           act.status === 'Selesai' 
                             ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border-emerald-500/30'
                             : 'bg-blue-500/20 text-blue-600 dark:text-blue-300 border-blue-500/30'

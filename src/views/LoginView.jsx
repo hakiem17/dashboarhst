@@ -20,8 +20,8 @@ const CREDENTIALS = [
 ];
 
 const STATS = [
-  { icon: BarChart3, label: '51.707', sub: 'Data KK DTSEN', color: 'text-emerald-400' },
-  { icon: Database, label: '144.307', sub: 'Data NIK DTSEN', color: 'text-cyan-400' },
+  { icon: BarChart3, label: '266.854', sub: 'Penduduk Kab. HST', color: 'text-emerald-400' },
+  { icon: Database, label: 'Rp 2,15 T', sub: 'Postur APBD 2026', color: 'text-cyan-400' },
   { icon: TrendingUp, label: '11', sub: 'Kecamatan HST', color: 'text-violet-400' },
   { icon: Map, label: '169+', sub: 'Desa / Kelurahan', color: 'text-amber-400' },
 ];
@@ -136,7 +136,7 @@ export default function LoginView({ onLoginSuccess }) {
                 </span>
               </h2>
               <p className="text-slate-400 mt-4 text-sm leading-relaxed max-w-md">
-                Platform analitik data pembangunan daerah yang terintegrasi — menyajikan data makro, DTSEN, APBD, dan kebijakan secara real-time.
+                Platform analitik data pembangunan daerah yang terintegrasi — menyajikan data makro, APBD, sektoral, dan kebijakan secara real-time.
               </p>
             </div>
 

@@ -5,8 +5,16 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   darkMode: 'class',
+  // Varian hover: hanya aktif di perangkat berkursor, agar tidak "menempel" setelah disentuh di tablet.
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   theme: {
     extend: {
+      screens: {
+        // Monitor besar (rapat/ruang pimpinan): Home dibuat muat satu layar tanpa scroll
+        wall: { raw: '(min-width: 1600px) and (min-height: 920px)' },
+      },
       colors: {
         hst: {
           50: '#f0fdf4',

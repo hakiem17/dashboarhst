@@ -3,32 +3,44 @@ import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 import HomeView from './views/HomeView';
 import PetaAdministrasiView from './views/PetaAdministrasiView';
-import EWalidataView from './views/EWalidataView';
 import DataStrategisView from './views/DataStrategisView';
 import ApbdView from './views/ApbdView';
-import BmkgWeatherView from './views/BmkgWeatherView';
 import Emergency112View from './views/Emergency112View';
-import InvestasiView from './views/InvestasiView';
 import ProfilDaerahView from './views/ProfilDaerahView';
 import SektoralView from './views/SektoralView';
-import DokumenView from './views/DokumenView';
 import AiCopilotModal from './components/AiCopilotModal';
-import DtsenView from './views/DtsenView';
 import TpidView from './views/TpidView';
 import Misi1View from './views/Misi1View';
 import Misi2View from './views/Misi2View';
 import Misi3View from './views/Misi3View';
 import Misi4View from './views/Misi4View';
 import LoginView from './views/LoginView';
+import { TAHUN_AKTIF_DEFAULT } from './data/dataTahun';
+
+// true bila layar selebar tablet lanskap (>=1024px): sidebar tampil sebagai rail
+function useIsLandscapeTablet() {
+  const query = '(min-width: 1024px)';
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const onChange = (e) => setMatches(e.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+  return matches;
+}
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [darkMode, setDarkMode] = useState(true);
-  const [activeYear, setActiveYear] = useState('2026');
+  const [activeYear, setActiveYear] = useState(TAHUN_AKTIF_DEFAULT);
   const [isAiOpen, setIsAiOpen] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [currentUser, setCurrentUser] = useState(null);
+  const isRail = useIsLandscapeTablet();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  // Home memakai tata letak satu layar di monitor besar; halaman lain tetap bisa di-scroll
+  const isHomeTab = activeTab === 'home';
+  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [currentUser, setCurrentUser] = useState({ username: 'admin', role: 'Administrator' });
 
   const handleLoginSuccess = (user) => {
     setCurrentUser(user);
@@ -45,14 +57,17 @@ export default function App() {
     }
   }, [darkMode]);
 
+  // Memutar tablet (melewati 1024px): tutup laci agar tidak menutupi isi
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [isRail]);
+
   const renderActiveView = () => {
     switch (activeTab) {
       case 'home':
-        return <HomeView onNavigate={setActiveTab} onOpenAiCopilot={() => setIsAiOpen(true)} darkMode={darkMode} />;
+        return <HomeView onNavigate={setActiveTab} onOpenAiCopilot={() => setIsAiOpen(true)} darkMode={darkMode} activeYear={activeYear} />;
       case 'peta':
         return <PetaAdministrasiView />;
-      case 'ewalidata':
-        return <EWalidataView />;
       case 'misi-1':
         return <Misi1View darkMode={darkMode} onNavigate={setActiveTab} />;
       case 'misi-2':
@@ -64,35 +79,21 @@ export default function App() {
       case 'misi-bupati':
       case 'strategis':
         return <DataStrategisView darkMode={darkMode} />;
-      case 'dtsen-keluarga':
-        return <DtsenView darkMode={darkMode} defaultSubTab="keluarga" />;
-      case 'dtsen-individu':
-        return <DtsenView darkMode={darkMode} defaultSubTab="individu" />;
-      case 'dtsen-analytics':
-        return <DtsenView darkMode={darkMode} defaultSubTab="keluarga" />;
-      case 'inpres':
-        return <DtsenView darkMode={darkMode} defaultSubTab="keluarga" />;
       case 'tpid-harga':
       case 'tpid-inflasi':
         return <TpidView activeSubView={activeTab} darkMode={darkMode} />;
       case 'apbd-ringkasan':
       case 'apbd-belanja':
       case 'apbd-pendapatan':
-        return <ApbdView activeSubView={activeTab} />;
-      case 'cuaca':
-        return <BmkgWeatherView />;
+        return <ApbdView activeSubView={activeTab} activeYear={activeYear} />;
       case '112':
         return <Emergency112View />;
-      case 'investasi':
-        return <InvestasiView />;
       case 'profil':
         return <ProfilDaerahView />;
       case 'sektoral':
         return <SektoralView />;
-      case 'dokumen':
-        return <DokumenView />;
       default:
-        return <HomeView onNavigate={setActiveTab} onOpenAiCopilot={() => setIsAiOpen(true)} />;
+        return <HomeView onNavigate={setActiveTab} onOpenAiCopilot={() => setIsAiOpen(true)} darkMode={darkMode} activeYear={activeYear} />;
     }
   };
 
@@ -126,15 +127,14 @@ export default function App() {
           setActiveTab={setActiveTab}
           sidebarOpen={sidebarOpen}
           setSidebarOpen={setSidebarOpen}
+          isRail={isRail}
         />
 
-        {/* Dynamic Content View Area */}
-        <main className={`flex-1 overflow-y-auto w-full ${
-          activeTab === 'home' 
-            ? 'p-2 sm:p-3 overflow-hidden' 
-            : 'p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto'
-        }`}>
-          {renderActiveView()}
+        {/* Dynamic Content View Area: selalu bisa di-scroll (tablet) */}
+        <main className={`flex-1 min-w-0 overflow-y-auto p-3 sm:p-4 lg:p-6 pb-[max(1rem,env(safe-area-inset-bottom))] ${isHomeTab ? 'wall:overflow-hidden wall:p-4' : ''}`}>
+          <div className={`max-w-[1400px] mx-auto w-full ${isHomeTab ? 'wall:max-w-none wall:h-full' : ''}`}>
+            {renderActiveView()}
+          </div>
         </main>
 
       </div>

@@ -9,7 +9,7 @@ export default function Emergency112View() {
       {/* Header */}
       <div className="p-6 rounded-2xl glass-panel border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-600 dark:text-rose-300 border border-rose-500/30 uppercase tracking-wider">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-600 dark:text-rose-300 border border-rose-500/30 uppercase tracking-wider">
             Layanan Darurat Bebas Pulsa 24 Jam
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-white mt-1 flex items-center gap-2">
@@ -33,19 +33,19 @@ export default function Emergency112View() {
         <div className="p-5 rounded-2xl glass-panel border border-slate-200 dark:border-slate-800 space-y-1">
           <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Total Panggilan Masuk</span>
           <h3 className="text-2xl font-extrabold text-slate-800 dark:text-white">{emergency112Stats.totalCalls.toLocaleString('id-ID')} Call</h3>
-          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block">100% Bebas Pulsa</span>
+          <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold block">100% Bebas Pulsa</span>
         </div>
 
         <div className="p-5 rounded-2xl glass-panel border border-slate-200 dark:border-slate-800 space-y-1">
           <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Rata-Rata Response Time</span>
           <h3 className="text-2xl font-extrabold text-emerald-650 dark:text-emerald-400">{emergency112Stats.avgResponseTime}</h3>
-          <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Koordinasi BPBD, Satpol PP & Dinkes</span>
+          <span className="text-xs text-slate-500 dark:text-slate-400 block">Koordinasi BPBD, Satpol PP & Dinkes</span>
         </div>
 
         <div className="p-5 rounded-2xl glass-panel border border-slate-200 dark:border-slate-800 space-y-1">
           <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Operator Call Center Aktif</span>
           <h3 className="text-2xl font-extrabold text-amber-650 dark:text-amber-400">{emergency112Stats.activeOperators} Personel</h3>
-          <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Shift 24/7 Siaga Barabai</span>
+          <span className="text-xs text-slate-500 dark:text-slate-400 block">Shift 24/7 Siaga Barabai</span>
         </div>
       </div>
 

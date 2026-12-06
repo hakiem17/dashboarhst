@@ -14,6 +14,42 @@
   .light body {
     @apply bg-slate-100 text-slate-800;
   }
+  /* Ramah sentuh: tanpa jeda tap-ganda, tanpa kilatan abu-abu bawaan browser */
+  button, [role='button'], [role='radio'], a, select, summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  main {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@layer components {
+  /* Target sentuh minimum 44x44px */
+  .touch-target {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Umpan balik tekan (pengganti hover di layar sentuh) */
+  .press {
+    transition: transform 0.12s ease, background-color 0.12s ease;
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Kontrol zoom Leaflet cukup besar untuk jari */
+.leaflet-bar a,
+.leaflet-touch .leaflet-bar a {
+  width: 44px !important;
+  height: 44px !important;
+  line-height: 44px !important;
+  font-size: 20px;
 }
 
 /* Glassmorphism effects (Zinc/shadcn styled) */
@@ -47,15 +83,20 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.glass-card:hover {
-  border-color: rgba(34, 197, 94, 0.3);
-  transform: translateY(-2px);
-}
+@media (hover: hover) {
+  .glass-card:hover {
+    border-color: rgba(34, 197, 94, 0.3);
+    transform: translateY(-2px);
+  }
 
-.light .glass-card:hover {
-  border-color: rgba(2, 132, 199, 0.3); /* Cerulean Blue hover */
-  box-shadow: 0 10px 30px -5px rgba(2, 132, 199, 0.15);
-  transform: translateY(-2px);
+  .light .glass-card:hover {
+    border-color: rgba(2, 132, 199, 0.3); /* Cerulean Blue hover */
+    box-shadow: 0 10px 30px -5px rgba(2, 132, 199, 0.15);
+    transform: translateY(-2px);
+  }
+}
+.glass-card:active {
+  transform: scale(0.99);
 }
 
 /* Custom Scrollbar */
@@ -149,9 +190,14 @@
 .indicator-card {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.indicator-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px -4px rgba(0,0,0,0.15);
+@media (hover: hover) {
+  .indicator-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px -4px rgba(0,0,0,0.15);
+  }
+}
+.indicator-card:active {
+  transform: scale(0.98);
 }
 
 /* Price change colors */
@@ -174,9 +220,14 @@
 .news-card {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.news-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px -5px rgba(0,0,0,0.2);
+@media (hover: hover) {
+  .news-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px -5px rgba(0,0,0,0.2);
+  }
+}
+.news-card:active {
+  transform: scale(0.98);
 }
 
 /* Scrollbar for indicator row */
@@ -202,6 +253,18 @@
   border-radius: 50%;
   display: inline-block;
   margin-right: 6px;
+}
+
+/* News ticker marquee (pause on hover) */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 /* Light mode dashboard overrides */

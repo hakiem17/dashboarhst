@@ -381,93 +381,6 @@ export const hstOpds = [
   { id: "OPD-37", nama: "RSUD Damanhuri", kelompok: "Lainnya" }
 ];
 
-export const eWalidataDatasets = [
-  {
-    id: "DS-HST-001",
-    namaDataset: "Statistik Produksi Padi dan Palawija per Kecamatan Tahun 2024-2025",
-    opd: "Dinas Pertanian",
-    kategori: "Pertanian & Pangan",
-    tahun: "2025",
-    format: "XLSX, CSV, JSON",
-    status: "Terverifikasi",
-    tanggalUpdate: "18 Juli 2026",
-    walidata: "Dinas Komunikasi, Informatika, Statistik dan Persandian (Diskominfo)",
-    downloadCount: 412
-  },
-  {
-    id: "DS-HST-002",
-    namaDataset: "Data Sebaran Fasilitas Kesehatan & Tenaga Medis Puskesmas HST",
-    opd: "Dinas Kesehatan",
-    kategori: "Kesehatan",
-    tahun: "2025",
-    format: "CSV, GeoJSON",
-    status: "Terverifikasi",
-    tanggalUpdate: "15 Juli 2026",
-    walidata: "Dinas Komunikasi, Informatika, Statistik dan Persandian (Diskominfo)",
-    downloadCount: 328
-  },
-  {
-    id: "DS-HST-003",
-    namaDataset: "Profil Kemiskinan Ekstrem & Data Penerima Bansos PKH/BPNT",
-    opd: "Dinas Sosial, Pengendalian Penduduk, Keluarga Berencana, Pemberdayaan Perempuan dan Perlindungan Anak (Dinsos PPKB PPPA)",
-    kategori: "Social & Kemiskinan",
-    tahun: "2025",
-    format: "XLSX",
-    status: "Diperiksa Walidata",
-    tanggalUpdate: "20 Juli 2026",
-    walidata: "Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah (Bapperida)",
-    downloadCount: 189
-  },
-  {
-    id: "DS-HST-004",
-    namaDataset: "Laporan Realisasi Fisik & Keuangan Anggaran APBD HST Q2 2026",
-    opd: "Badan Pengelola Keuangan dan Pendapatan Daerah (BPKPD)",
-    kategori: "Keuangan Daerah",
-    tahun: "2026",
-    format: "PDF, XLSX",
-    status: "Terverifikasi",
-    tanggalUpdate: "21 Juli 2026",
-    walidata: "Dinas Komunikasi, Informatika, Statistik dan Persandian (Diskominfo)",
-    downloadCount: 560
-  },
-  {
-    id: "DS-HST-005",
-    namaDataset: "Inventarisasi Kawasan Hutan & Ekowisata Pegunungan Meratus",
-    opd: "Dinas Lingkungan Hidup (DLH)",
-    kategori: "Lingkungan & Kehutanan",
-    tahun: "2025",
-    format: "GeoJSON, KML",
-    status: "Terverifikasi",
-    tanggalUpdate: "10 Juli 2026",
-    walidata: "Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah (Bapperida)",
-    downloadCount: 275
-  },
-  {
-    id: "DS-HST-006",
-    namaDataset: "Jumlah Sekolah, Ruang Kelas, dan Angka Putus Sekolah SD/SMP",
-    opd: "Dinas Pendidikan",
-    kategori: "Pendidikan",
-    tahun: "2025",
-    format: "XLSX",
-    status: "Terverifikasi",
-    tanggalUpdate: "12 Juni 2026",
-    walidata: "Dinas Komunikasi, Informatika, Statistik dan Persandian (Diskominfo)",
-    downloadCount: 310
-  },
-  {
-    id: "DS-HST-007",
-    namaDataset: "Daftar Perizinan Usaha OSS & Investasi PMDN/PMA Terdaftar",
-    opd: "Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu (DPMPTSP)",
-    kategori: "Investasi & Perizinan",
-    tahun: "2026",
-    format: "XLSX, CSV",
-    status: "Draft OPD",
-    tanggalUpdate: "21 Juli 2026",
-    walidata: "Dinas Komunikasi, Informatika, Statistik dan Persandian (Diskominfo)",
-    downloadCount: 94
-  }
-];
-
 // APBD 2026 precise data matching mockup screenshots adjusted to HST subdivisions
 export const apbdData = {
   tahun: "2026",
@@ -518,14 +431,6 @@ export const apbdData = {
   ]
 };
 
-export const bmkgWeatherData = [
-  { wilayah: "Barabai (Pusat Kota)", suhu: "28°C", kondisi: "Cerah Berawan", kelembapan: "78%", angin: "12 km/jam SW", cuacaIcon: "cloud-sun" },
-  { wilayah: "Hantakan (Lereng Meratus)", suhu: "25°C", kondisi: "Hujan Ringan", kelembapan: "88%", angin: "8 km/jam W", cuacaIcon: "cloud-rain" },
-  { wilayah: "Batu Benawa (Ekowisata)", suhu: "26°C", kondisi: "Berawan", kelembapan: "82%", angin: "10 km/jam SW", cuacaIcon: "cloud" },
-  { wilayah: "Labuan Amas Selatan", suhu: "30°C", kondisi: "Cerah", kelembapan: "72%", angin: "15 km/jam S", cuacaIcon: "sun" },
-  { wilayah: "Batang Alai Timur (Meratus)", suhu: "23°C", kondisi: "Hujan Sedang", kelembapan: "92%", angin: "6 km/jam NW", cuacaIcon: "cloud-lightning" }
-];
-
 export const emergency112Stats = {
   totalCalls: 4120,
   avgResponseTime: "7.4 Menit",
@@ -537,36 +442,6 @@ export const emergency112Stats = {
     { nama: "Gangguan Kamtibmas & Pohon Tumbang", jumlah: 610, icon: "shield-alert", status: "Tertangani", color: "purple" }
   ]
 };
-
-export const potensiInvestasi = [
-  {
-    id: 1,
-    judul: "Ekowisata Pegunungan Meratus & Pagat Batu Benawa",
-    kategori: "Pariwisata & Ekowisata",
-    lokasi: "Kecamatan Batu Benawa & Hantakan",
-    potensi: "Pengembangan Glamping, Arung Jeram, & Resort Alam Berkelanjutan",
-    estimasiNilai: "Rp 45 Miliar",
-    imageUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 2,
-    judul: "Pengolahan Rice Milling Modern & Beras Organik Murakata",
-    kategori: "Agribisnis & Pangan",
-    lokasi: "Kecamatan Batang Alai Utara & Labuan Amas",
-    potensi: "Pabrik Pengolahan Padi Berteknologi Tinggi & Kemasan Ekspor",
-    estimasiNilai: "Rp 32 Miliar",
-    imageUrl: "https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 3,
-    judul: "Hilirisasi Karet Alam & Perkebunan Komoditas HST",
-    kategori: "Perkebunan & Industri",
-    lokasi: "Kecamatan Haruyan & Limpasu",
-    potensi: "Pabrik Pengolahan Crumb Rubber & Produk Olahan Latex",
-    estimasiNilai: "Rp 75 Miliar",
-    imageUrl: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80"
-  }
-];
 
 export const recentActivities = [
   {
@@ -724,7 +599,10 @@ export const indikatorMakro = [
     target: 'Target 2025: 5,00',
     prefix: '',
     color: '#1e40af',
-    trend: 'up'
+    trend: 'up',
+    delta: '+0,15',
+    deltaGood: true,
+    history: [3.05, 4.12, 4.55, 4.85, 5.00]
   },
   {
     no: 2,
@@ -733,7 +611,10 @@ export const indikatorMakro = [
     target: 'Target 2025: 35,00',
     prefix: 'Rp',
     color: '#0369a1',
-    trend: 'up'
+    trend: 'up',
+    delta: '+1,20',
+    deltaGood: true,
+    history: [30.2, 31.8, 33.1, 34.7, 35.9]
   },
   {
     no: 3,
@@ -742,7 +623,10 @@ export const indikatorMakro = [
     target: 'Target 2025: 5,43',
     prefix: '',
     color: '#0e7490',
-    trend: 'down-good'
+    trend: 'down-good',
+    delta: '-0,32',
+    deltaGood: true,
+    history: [6.12, 5.98, 5.84, 5.75, 5.43]
   },
   {
     no: 4,
@@ -751,7 +635,10 @@ export const indikatorMakro = [
     target: 'Target 2025: 0,216',
     prefix: '',
     color: '#0f766e',
-    trend: 'stable'
+    trend: 'stable',
+    delta: '-0,004',
+    deltaGood: true,
+    history: [0.232, 0.228, 0.224, 0.220, 0.216]
   },
   {
     no: 5,
@@ -760,7 +647,10 @@ export const indikatorMakro = [
     target: 'Target 2025: 73,80',
     prefix: '',
     color: '#15803d',
-    trend: 'up'
+    trend: 'up',
+    delta: '+0,35',
+    deltaGood: true,
+    history: [72.10, 72.55, 73.02, 73.45, 73.80]
   },
   {
     no: 6,
@@ -769,7 +659,10 @@ export const indikatorMakro = [
     target: 'Target 2025: 1,46',
     prefix: '',
     color: '#a16207',
-    trend: 'up'
+    trend: 'up',
+    delta: '+0,12',
+    deltaGood: true,
+    history: [0.85, 0.98, 1.12, 1.34, 1.46]
   },
   {
     no: 7,
@@ -778,7 +671,10 @@ export const indikatorMakro = [
     target: 'Target 2025: 72,00',
     prefix: '',
     color: '#b45309',
-    trend: 'up'
+    trend: 'up',
+    delta: '+0,80',
+    deltaGood: true,
+    history: [69.5, 70.2, 70.8, 71.2, 72.0]
   },
   {
     no: 8,
@@ -787,7 +683,10 @@ export const indikatorMakro = [
     target: 'Target 2025: 3,04',
     prefix: '',
     color: '#9a3412',
-    trend: 'down-good'
+    trend: 'down-good',
+    delta: '-0,21',
+    deltaGood: true,
+    history: [3.85, 3.62, 3.44, 3.25, 3.04]
   }
 ];
 

@@ -54,7 +54,7 @@ export default function DataStrategisView({ darkMode }) {
             Indikator Makro
           </h2>
         </div>
-        <div className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
+        <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 font-semibold">
           <span>Dashboard</span>
           <ChevronRight className="w-3 h-3" />
           <span className="text-emerald-600 dark:text-emerald-400">Indikator Makro</span>
@@ -94,13 +94,13 @@ export default function DataStrategisView({ darkMode }) {
                 <YAxis stroke={darkMode ? "#94a3b8" : "#64748b"} domain={[5.0, 7.0]} />
                 <Tooltip content={<CustomTooltip unit="%" />} />
                 <Line type="monotone" dataKey="kemiskinan" stroke="#3b82f6" strokeWidth={3} activeDot={{ r: 6 }}>
-                  <LabelList dataKey="kemiskinan" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={10} />
+                  <LabelList dataKey="kemiskinan" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={12} />
                 </Line>
               </LineChart>
             </ResponsiveContainer>
           </div>
           <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800/60">
-            <span className="text-[10px] text-slate-550 dark:text-slate-400">Sumber: BPS Kabupaten HST</span>
+            <span className="text-xs text-slate-550 dark:text-slate-400">Sumber: BPS Kabupaten HST</span>
             <button 
               onClick={() => handleMetadataClick(
                 "Tingkat Kemiskinan", 
@@ -108,7 +108,7 @@ export default function DataStrategisView({ darkMode }) {
                 "Badan Pusat Statistik (BPS)",
                 "Tahunan"
               )}
-              className="px-3 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-500/20 transition"
+              className="press min-h-11 px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex items-center gap-1 border border-emerald-500/20 transition"
             >
               <Info className="w-3.5 h-3.5" /> Detail Metadata
             </button>
@@ -129,13 +129,13 @@ export default function DataStrategisView({ darkMode }) {
                 <YAxis stroke={darkMode ? "#94a3b8" : "#64748b"} domain={[-3.0, 6.0]} />
                 <Tooltip content={<CustomTooltip unit="%" />} />
                 <Bar dataKey="pertumbuhanEkonomi" fill="#10b981" radius={[4, 4, 0, 0]}>
-                  <LabelList dataKey="pertumbuhanEkonomi" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={10} />
+                  <LabelList dataKey="pertumbuhanEkonomi" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={12} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
           <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800/60">
-            <span className="text-[10px] text-slate-550 dark:text-slate-400">Sumber: BPS Kabupaten HST</span>
+            <span className="text-xs text-slate-550 dark:text-slate-400">Sumber: BPS Kabupaten HST</span>
             <button 
               onClick={() => handleMetadataClick(
                 "Laju Pertumbuhan Ekonomi", 
@@ -143,7 +143,7 @@ export default function DataStrategisView({ darkMode }) {
                 "Badan Pusat Statistik (BPS)",
                 "Tahunan"
               )}
-              className="px-3 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-500/20 transition"
+              className="press min-h-11 px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex items-center gap-1 border border-emerald-500/20 transition"
             >
               <Info className="w-3.5 h-3.5" /> Detail Metadata
             </button>
@@ -164,13 +164,13 @@ export default function DataStrategisView({ darkMode }) {
                 <YAxis stroke={darkMode ? "#94a3b8" : "#64748b"} domain={[2.0, 5.0]} />
                 <Tooltip content={<CustomTooltip unit="%" />} />
                 <Line type="monotone" dataKey="pengangguran" stroke="#f43f5e" strokeWidth={3} activeDot={{ r: 6 }}>
-                  <LabelList dataKey="pengangguran" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={10} />
+                  <LabelList dataKey="pengangguran" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={12} />
                 </Line>
               </LineChart>
             </ResponsiveContainer>
           </div>
           <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800/60">
-            <span className="text-[10px] text-slate-555 dark:text-slate-400">Sumber: BPS Kabupaten HST</span>
+            <span className="text-xs text-slate-555 dark:text-slate-400">Sumber: BPS Kabupaten HST</span>
             <button 
               onClick={() => handleMetadataClick(
                 "Tingkat Pengangguran Terbuka (TPT)", 
@@ -178,7 +178,7 @@ export default function DataStrategisView({ darkMode }) {
                 "Badan Pusat Statistik (BPS)",
                 "Tahunan"
               )}
-              className="px-3 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-500/20 transition"
+              className="press min-h-11 px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex items-center gap-1 border border-emerald-500/20 transition"
             >
               <Info className="w-3.5 h-3.5" /> Detail Metadata
             </button>
@@ -199,13 +199,13 @@ export default function DataStrategisView({ darkMode }) {
                 <YAxis stroke={darkMode ? "#94a3b8" : "#64748b"} domain={[68.0, 72.0]} />
                 <Tooltip content={<CustomTooltip unit="Point" />} />
                 <Line type="monotone" dataKey="ipm" stroke="#6366f1" strokeWidth={3} activeDot={{ r: 6 }}>
-                  <LabelList dataKey="ipm" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={10} />
+                  <LabelList dataKey="ipm" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={12} />
                 </Line>
               </LineChart>
             </ResponsiveContainer>
           </div>
           <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800/60">
-            <span className="text-[10px] text-slate-555 dark:text-slate-400">Sumber: BPS Kabupaten HST</span>
+            <span className="text-xs text-slate-555 dark:text-slate-400">Sumber: BPS Kabupaten HST</span>
             <button 
               onClick={() => handleMetadataClick(
                 "Indeks Pembangunan Manusia (IPM)", 
@@ -213,7 +213,7 @@ export default function DataStrategisView({ darkMode }) {
                 "Badan Pusat Statistik (BPS)",
                 "Tahunan"
               )}
-              className="px-3 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-500/20 transition"
+              className="press min-h-11 px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex items-center gap-1 border border-emerald-500/20 transition"
             >
               <Info className="w-3.5 h-3.5" /> Detail Metadata
             </button>
@@ -234,13 +234,13 @@ export default function DataStrategisView({ darkMode }) {
                 <YAxis stroke={darkMode ? "#94a3b8" : "#64748b"} domain={[20, 40]} />
                 <Tooltip content={<CustomTooltip unit="Juta Rp" />} />
                 <Bar dataKey="pdrbPerKapita" fill="#06b6d4" radius={[4, 4, 0, 0]}>
-                  <LabelList dataKey="pdrbPerKapita" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={10} />
+                  <LabelList dataKey="pdrbPerKapita" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={12} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
           <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800/60">
-            <span className="text-[10px] text-slate-555 dark:text-slate-400">Sumber: BPS Kabupaten HST</span>
+            <span className="text-xs text-slate-555 dark:text-slate-400">Sumber: BPS Kabupaten HST</span>
             <button 
               onClick={() => handleMetadataClick(
                 "PDRB Per Kapita", 
@@ -248,7 +248,7 @@ export default function DataStrategisView({ darkMode }) {
                 "Badan Pusat Statistik (BPS)",
                 "Tahunan"
               )}
-              className="px-3 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-500/20 transition"
+              className="press min-h-11 px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex items-center gap-1 border border-emerald-500/20 transition"
             >
               <Info className="w-3.5 h-3.5" /> Detail Metadata
             </button>
@@ -269,13 +269,13 @@ export default function DataStrategisView({ darkMode }) {
                 <YAxis stroke={darkMode ? "#94a3b8" : "#64748b"} domain={[0.25, 0.35]} />
                 <Tooltip content={<CustomTooltip unit="Indeks" />} />
                 <Line type="monotone" dataKey="giniRatio" stroke="#a855f7" strokeWidth={3} activeDot={{ r: 6 }}>
-                  <LabelList dataKey="giniRatio" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={10} />
+                  <LabelList dataKey="giniRatio" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={12} />
                 </Line>
               </LineChart>
             </ResponsiveContainer>
           </div>
           <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800/60">
-            <span className="text-[10px] text-slate-555 dark:text-slate-400">Sumber: BPS Kabupaten HST</span>
+            <span className="text-xs text-slate-555 dark:text-slate-400">Sumber: BPS Kabupaten HST</span>
             <button 
               onClick={() => handleMetadataClick(
                 "Rasio Gini (Gini Ratio)", 
@@ -283,7 +283,7 @@ export default function DataStrategisView({ darkMode }) {
                 "Badan Pusat Statistik (BPS)",
                 "Tahunan"
               )}
-              className="px-3 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-500/20 transition"
+              className="press min-h-11 px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex items-center gap-1 border border-emerald-500/20 transition"
             >
               <Info className="w-3.5 h-3.5" /> Detail Metadata
             </button>
@@ -304,13 +304,13 @@ export default function DataStrategisView({ darkMode }) {
                 <YAxis stroke={darkMode ? "#94a3b8" : "#64748b"} domain={[60, 80]} />
                 <Tooltip content={<CustomTooltip unit="Point" />} />
                 <Line type="monotone" dataKey="iklh" stroke="#84cc16" strokeWidth={3} activeDot={{ r: 6 }}>
-                  <LabelList dataKey="iklh" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={10} />
+                  <LabelList dataKey="iklh" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={12} />
                 </Line>
               </LineChart>
             </ResponsiveContainer>
           </div>
           <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800/60">
-            <span className="text-[10px] text-slate-555 dark:text-slate-400">Sumber: Dinas Lingkungan Hidup HST</span>
+            <span className="text-xs text-slate-555 dark:text-slate-400">Sumber: Dinas Lingkungan Hidup HST</span>
             <button 
               onClick={() => handleMetadataClick(
                 "Indeks Kualitas Lingkungan Hidup", 
@@ -318,7 +318,7 @@ export default function DataStrategisView({ darkMode }) {
                 "Dinas Lingkungan Hidup & Perhubungan",
                 "Tahunan"
               )}
-              className="px-3 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-500/20 transition"
+              className="press min-h-11 px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex items-center gap-1 border border-emerald-500/20 transition"
             >
               <Info className="w-3.5 h-3.5" /> Detail Metadata
             </button>
@@ -339,13 +339,13 @@ export default function DataStrategisView({ darkMode }) {
                 <YAxis stroke={darkMode ? "#94a3b8" : "#64748b"} domain={[0.0, 10.0]} />
                 <Tooltip content={<CustomTooltip unit="%" />} />
                 <Bar dataKey="emisiGrk" fill="#059669" radius={[4, 4, 0, 0]}>
-                  <LabelList dataKey="emisiGrk" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={10} />
+                  <LabelList dataKey="emisiGrk" position="top" fill={darkMode ? "#94a3b8" : "#475569"} offset={8} fontSize={12} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
           <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800/60">
-            <span className="text-[10px] text-slate-555 dark:text-slate-400">Sumber: Dinas LH & Perhubungan HST</span>
+            <span className="text-xs text-slate-555 dark:text-slate-400">Sumber: Dinas LH & Perhubungan HST</span>
             <button 
               onClick={() => handleMetadataClick(
                 "Penurunan Intensitas Emisi GRK", 
@@ -353,7 +353,7 @@ export default function DataStrategisView({ darkMode }) {
                 "Dinas Lingkungan Hidup & Perhubungan",
                 "Tahunan"
               )}
-              className="px-3 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-500/20 transition"
+              className="press min-h-11 px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex items-center gap-1 border border-emerald-500/20 transition"
             >
               <Info className="w-3.5 h-3.5" /> Detail Metadata
             </button>

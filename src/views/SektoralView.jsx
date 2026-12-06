@@ -33,7 +33,7 @@ export default function SektoralView() {
       
       {/* Header Banner */}
       <div className="p-6 rounded-2xl glass-panel border border-slate-200 dark:border-slate-800 space-y-2">
-        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 uppercase tracking-wider">
+        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 uppercase tracking-wider">
           Produsen Data Sektoral
         </span>
         <h2 className="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-white flex items-center gap-2">
@@ -55,7 +55,7 @@ export default function SektoralView() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari dinas, badan, kecamatan..."
-            className="w-full pl-9 pr-4 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:border-emerald-500"
+            className="w-full min-h-11 pl-9 pr-4 py-2 text-base bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:border-emerald-500"
           />
         </div>
 
@@ -66,7 +66,7 @@ export default function SektoralView() {
               key={group}
               onClick={() => setSelectedGroup(group)}
               className={`
-                px-3 py-1.5 rounded-lg text-xs font-semibold transition
+                press min-h-11 px-4 py-1.5 rounded-xl text-sm font-semibold transition
                 ${selectedGroup === group 
                   ? 'bg-emerald-600 text-white shadow-md' 
                   : 'bg-white dark:bg-slate-900/80 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800'}
@@ -89,10 +89,10 @@ export default function SektoralView() {
               </div>
               <div>
                 <h4 className="font-bold text-slate-800 dark:text-white">{opd.nama}</h4>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400">{opd.datasetCount} Dataset Terdaftar</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">{opd.datasetCount} Dataset Terdaftar</span>
               </div>
             </div>
-            <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold border ${
+            <span className={`px-2.5 py-1 rounded-full text-xs font-bold border ${
               opd.status === 'Walidata' 
                 ? 'bg-amber-500/10 text-amber-600 dark:text-amber-300 border-amber-500/30'
                 : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border-emerald-500/30'

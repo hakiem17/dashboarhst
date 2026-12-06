@@ -114,10 +114,10 @@ export default function Misi2View({ darkMode, onNavigate }) {
             {data.deskripsi}
           </p>
         </div>
-        <div className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
-          <span className="cursor-pointer hover:text-emerald-500 transition" onClick={() => onNavigate && onNavigate('home')}>Dashboard</span>
+        <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 font-semibold">
+          <button type="button" className="min-h-11 px-1 hover:text-emerald-500 transition" onClick={() => onNavigate && onNavigate('home')}>Dashboard</button>
           <ChevronRight className="w-3 h-3" />
-          <span className="cursor-pointer hover:text-emerald-500 transition" onClick={() => onNavigate && onNavigate('misi-bupati')}>4 Misi Bupati</span>
+          <button type="button" className="min-h-11 px-1 hover:text-emerald-500 transition" onClick={() => onNavigate && onNavigate('misi-bupati')}>4 Misi Bupati</button>
           <ChevronRight className="w-3 h-3" />
           <span className="text-emerald-600 dark:text-emerald-400">Misi 2</span>
         </div>
@@ -128,13 +128,13 @@ export default function Misi2View({ darkMode, onNavigate }) {
         <div className="absolute top-0 right-0 w-40 h-40 rounded-full bg-white/5 -translate-y-10 translate-x-10" />
         <div className="absolute bottom-0 left-0 w-28 h-28 rounded-full bg-white/5 translate-y-8 -translate-x-8" />
         <div className="relative z-10">
-          <span className="inline-block text-[9px] font-black px-2 py-0.5 rounded-full bg-white/20 mb-2 uppercase tracking-wider">
+          <span className="inline-block text-xs font-black px-2 py-0.5 rounded-full bg-white/20 mb-2 uppercase tracking-wider">
             Tujuan Pembangunan
           </span>
           <h3 className="text-base sm:text-lg font-extrabold leading-snug">
             {data.tujuan}
           </h3>
-          <div className="mt-3 flex items-center gap-3 text-[10px] flex-wrap">
+          <div className="mt-3 flex items-center gap-3 text-xs flex-wrap">
             <span className="flex items-center gap-1 bg-white/15 px-2 py-1 rounded-full">
               <Target className="w-3 h-3" /> {allIndicators.length} Indikator Kinerja
             </span>
@@ -156,7 +156,7 @@ export default function Misi2View({ darkMode, onNavigate }) {
         <h3 className="text-sm font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
           <Target className="w-4 h-4 text-emerald-500" />
           Indikator Ketercapaian Utama
-          <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400">(Tujuan Misi 2)</span>
+          <span className="text-xs font-bold text-slate-500 dark:text-slate-400">(Tujuan Misi 2)</span>
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {data.indikatorUtama.map((ind, idx) => {
@@ -169,28 +169,28 @@ export default function Misi2View({ darkMode, onNavigate }) {
                 <div className="flex items-start justify-between mb-3">
                   <div>
                     <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">{ind.nama}</h4>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400">Satuan: {ind.satuan}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Satuan: {ind.satuan}</p>
                   </div>
                   <div className="text-right">
                     <p className={`text-lg font-black ${getCapaianColor(capaian)}`}>
                       {capaian}%
                     </p>
-                    <p className="text-[9px] text-slate-500 dark:text-slate-400">Capaian 2025</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Capaian 2025</p>
                   </div>
                 </div>
 
                 {/* Quick Stats Row */}
                 <div className="grid grid-cols-3 gap-2 mb-3">
                   <div className="bg-slate-100 dark:bg-slate-800/60 rounded-lg p-2 text-center">
-                    <p className="text-[8px] text-slate-500 dark:text-slate-400">Realisasi</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Realisasi</p>
                     <p className="text-sm font-extrabold text-slate-900 dark:text-white">{ind.realisasi}</p>
                   </div>
                   <div className="bg-slate-100 dark:bg-slate-800/60 rounded-lg p-2 text-center">
-                    <p className="text-[8px] text-slate-500 dark:text-slate-400">Target 2025</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Target 2025</p>
                     <p className="text-sm font-extrabold" style={{ color: ind.color }}>{ind.target[0].nilai}</p>
                   </div>
                   <div className="bg-slate-100 dark:bg-slate-800/60 rounded-lg p-2 text-center">
-                    <p className="text-[8px] text-slate-500 dark:text-slate-400">Target 2030</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Target 2030</p>
                     <p className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">{ind.target[5].nilai}</p>
                   </div>
                 </div>
@@ -206,15 +206,15 @@ export default function Misi2View({ darkMode, onNavigate }) {
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? '#1e293b' : '#e2e8f0'} />
-                      <XAxis dataKey="tahun" tick={{ fontSize: 9, fill: darkMode ? '#94a3b8' : '#64748b' }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fontSize: 8, fill: darkMode ? '#94a3b8' : '#64748b' }} axisLine={false} tickLine={false} domain={['auto', 'auto']} width={35} />
+                      <XAxis dataKey="tahun" tick={{ fontSize: 12, fill: darkMode ? '#94a3b8' : '#64748b' }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fontSize: 12, fill: darkMode ? '#94a3b8' : '#64748b' }} axisLine={false} tickLine={false} domain={['auto', 'auto']} width={52} />
                       <Tooltip content={<CustomChartTooltip />} />
-                      <ReferenceLine y={ind.realisasi} stroke="#f59e0b" strokeDasharray="5 5" strokeWidth={1.5} label={{ value: `Realisasi`, position: 'right', fontSize: 7, fill: '#f59e0b' }} />
+                      <ReferenceLine y={ind.realisasi} stroke="#f59e0b" strokeDasharray="5 5" strokeWidth={1.5} label={{ value: `Realisasi`, position: 'right', fontSize: 12, fill: '#f59e0b' }} />
                       <Area type="monotone" dataKey="nilai" stroke={ind.color} strokeWidth={2.5} fill={`url(#grad-m2-utama-${idx})`} dot={{ r: 3.5, fill: ind.color, stroke: '#fff', strokeWidth: 2 }} activeDot={{ r: 5 }} name="Target RPJMD" />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
-                <div className="flex items-center gap-2 text-[8px] text-slate-500 dark:text-slate-400 mt-1 justify-center">
+                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-1 justify-center">
                   <span className="flex items-center gap-1"><span className="w-2 h-0.5 rounded" style={{ backgroundColor: ind.color }} /> Target RPJMD</span>
                   <span className="flex items-center gap-1"><span className="w-4 h-0 border-t border-dashed border-amber-500" /> Realisasi</span>
                 </div>
@@ -242,14 +242,14 @@ export default function Misi2View({ darkMode, onNavigate }) {
                   <Icon className="w-4 h-4" />
                 </div>
                 <div className="text-left">
-                  <p className="text-[9px] font-bold uppercase tracking-wider opacity-80">
+                  <p className="text-xs font-bold uppercase tracking-wider opacity-80">
                     Sasaran {sasaran.id.replace('s', '')}
                   </p>
                   <p className="text-xs font-extrabold leading-tight">{sasaran.judul}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[9px] font-bold bg-white/15 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-bold bg-white/15 px-2 py-0.5 rounded-full">
                   {sasaran.indikator.length} Indikator
                 </span>
                 {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -275,10 +275,10 @@ export default function Misi2View({ darkMode, onNavigate }) {
                       >
                         {/* Header */}
                         <div className="flex items-start justify-between mb-2">
-                          <h5 className="text-[10px] font-extrabold text-slate-900 dark:text-white leading-tight flex-1 pr-2">
+                          <h5 className="text-xs font-extrabold text-slate-900 dark:text-white leading-tight flex-1 pr-2">
                             {ind.nama}
                           </h5>
-                          <div className={`flex items-center gap-0.5 text-[9px] font-bold ${getCapaianColor(capaian)}`}>
+                          <div className={`flex items-center gap-0.5 text-xs font-bold ${getCapaianColor(capaian)}`}>
                             {ind.arah === 'naik' && <ArrowUpRight className="w-3 h-3" />}
                             {ind.arah === 'turun' && <ArrowDownRight className="w-3 h-3" />}
                             {ind.arah === 'stabil' && <CheckCircle2 className="w-3 h-3" />}
@@ -287,17 +287,17 @@ export default function Misi2View({ darkMode, onNavigate }) {
                         </div>
 
                         {/* Quick KPI */}
-                        <div className="flex items-center gap-2 text-[9px] mb-2">
+                        <div className="flex items-center gap-2 text-xs mb-2">
                           <div className="flex-1 text-center p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60">
-                            <p className="text-[7px] text-slate-500 dark:text-slate-400">Realisasi</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">Realisasi</p>
                             <p className="font-extrabold text-slate-900 dark:text-white">{ind.realisasi}</p>
                           </div>
                           <div className="flex-1 text-center p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60">
-                            <p className="text-[7px] text-slate-500 dark:text-slate-400">2025</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">2025</p>
                             <p className="font-extrabold" style={{ color: ind.color }}>{ind.target[0].nilai}</p>
                           </div>
                           <div className="flex-1 text-center p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60">
-                            <p className="text-[7px] text-slate-500 dark:text-slate-400">2030</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">2030</p>
                             <p className="font-extrabold text-emerald-600 dark:text-emerald-400">{ind.target[5].nilai}</p>
                           </div>
                         </div>
@@ -307,7 +307,7 @@ export default function Misi2View({ darkMode, onNavigate }) {
                           <ResponsiveContainer width="100%" height="100%">
                             <LineChart data={ind.target}>
                               <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? '#1e293b' : '#f1f5f9'} />
-                              <XAxis dataKey="tahun" tick={{ fontSize: 7, fill: darkMode ? '#64748b' : '#94a3b8' }} axisLine={false} tickLine={false} />
+                              <XAxis dataKey="tahun" tick={{ fontSize: 12, fill: darkMode ? '#64748b' : '#94a3b8' }} axisLine={false} tickLine={false} />
                               <YAxis hide domain={['auto', 'auto']} />
                               <Tooltip content={<CustomChartTooltip />} />
                               {ind.realisasi > 0 && (
@@ -331,15 +331,15 @@ export default function Misi2View({ darkMode, onNavigate }) {
                                     </linearGradient>
                                   </defs>
                                   <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? '#1e293b' : '#e2e8f0'} />
-                                  <XAxis dataKey="tahun" tick={{ fontSize: 9, fill: darkMode ? '#94a3b8' : '#64748b' }} axisLine={false} tickLine={false} />
-                                  <YAxis tick={{ fontSize: 9, fill: darkMode ? '#94a3b8' : '#64748b' }} axisLine={false} tickLine={false} domain={['auto', 'auto']} width={45} />
+                                  <XAxis dataKey="tahun" tick={{ fontSize: 12, fill: darkMode ? '#94a3b8' : '#64748b' }} axisLine={false} tickLine={false} />
+                                  <YAxis tick={{ fontSize: 12, fill: darkMode ? '#94a3b8' : '#64748b' }} axisLine={false} tickLine={false} domain={['auto', 'auto']} width={52} />
                                   <Tooltip content={<CustomChartTooltip />} />
                                   <ReferenceLine y={ind.realisasi} stroke="#f59e0b" strokeDasharray="5 5" strokeWidth={1.5} />
                                   <Area type="monotone" dataKey="nilai" stroke={ind.color} strokeWidth={2.5} fill={`url(#grad-m2-${sasaran.id}-${idx})`} dot={{ r: 4, fill: ind.color, stroke: '#fff', strokeWidth: 2 }} name="Target RPJMD" />
                                 </AreaChart>
                               </ResponsiveContainer>
                             </div>
-                            <table className="w-full text-[9px] mt-2 border-collapse">
+                            <table className="w-full text-xs mt-2 border-collapse">
                               <thead>
                                 <tr className="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
                                   <th className="text-left py-1 font-semibold">Tahun</th>
@@ -360,7 +360,7 @@ export default function Misi2View({ darkMode, onNavigate }) {
                           </div>
                         )}
 
-                        <p className="text-[7px] text-slate-500 dark:text-slate-400 text-center mt-1">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 text-center mt-1">
                           {selectedChart === `${sasaran.id}-${idx}` ? 'Klik untuk tutup detail' : 'Klik untuk buka detail'}
                         </p>
                       </div>
@@ -380,12 +380,12 @@ export default function Misi2View({ darkMode, onNavigate }) {
             <BarChart3 className="w-4 h-4 text-emerald-400" />
             Tabel Target RPJMD 2025–2030 — Misi 2
           </h3>
-          <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
             {allIndicators.length} Indikator
           </span>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-[10px]">
+          <table className="w-full text-xs">
             <thead>
               <tr className="bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 text-left">
                 <th className="px-3 py-2 font-bold sticky left-0 bg-slate-100 dark:bg-slate-800/80">No</th>
@@ -404,7 +404,7 @@ export default function Misi2View({ darkMode, onNavigate }) {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
               {/* Indikator Utama */}
               <tr className="bg-emerald-50/50 dark:bg-emerald-950/20">
-                <td colSpan={11} className="px-3 py-1.5 text-[9px] font-black text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
+                <td colSpan={11} className="px-3 py-1.5 text-xs font-black text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
                   📌 Indikator Tujuan Utama
                 </td>
               </tr>
@@ -437,7 +437,7 @@ export default function Misi2View({ darkMode, onNavigate }) {
               {data.sasaran.map((sasaran, sIdx) => (
                 <React.Fragment key={sasaran.id}>
                   <tr className={`${sasaranColors[sasaran.id].light}`}>
-                    <td colSpan={11} className="px-3 py-1.5 text-[9px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                    <td colSpan={11} className="px-3 py-1.5 text-xs font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                       🎯 Sasaran {sIdx + 1}: {sasaran.judul}
                     </td>
                   </tr>
@@ -474,7 +474,7 @@ export default function Misi2View({ darkMode, onNavigate }) {
       </div>
 
       {/* Footer Source */}
-      <div className="text-center text-[9px] text-slate-500 dark:text-slate-400 dark:text-slate-500 py-2">
+      <div className="text-center text-xs text-slate-500 dark:text-slate-500 py-2">
         Sumber Data: RPJMD Kabupaten Hulu Sungai Tengah 2025–2030 · Diskominfo SP HST
       </div>
     </div>
