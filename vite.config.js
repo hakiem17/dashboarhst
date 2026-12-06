@@ -1,63 +1,58 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Custom plugin to handle /api/chat → OpenAI proxy (keeps API key server-side)
-function openaiProxyPlugin() {
-  let apiKey = '';
+const API_ROUTES = new Set(['chat', 'login', 'logout', 'session']);
+const MAX_BODY_BYTES = 1024 * 1024;
 
+// Menjalankan fungsi di /api/* (yang sama dengan produksi di Vercel) saat `pnpm dev`,
+// sehingga perilaku login dan proxy OpenAI tidak berbeda antara dev dan produksi.
+function apiDevPlugin() {
   return {
-    name: 'openai-proxy',
+    name: 'api-dev',
     configResolved(config) {
-      // Load env in dev
+      // Fungsi API membaca process.env, seperti di Vercel. Nilai yang sudah ada tidak ditimpa.
       const env = loadEnv(config.mode, process.cwd(), '');
-      apiKey = env.VITE_OPENAI_API_KEY || '';
+      for (const [key, value] of Object.entries(env)) {
+        if (process.env[key] === undefined) process.env[key] = value;
+      }
     },
     configureServer(server) {
-      server.middlewares.use('/api/chat', async (req, res) => {
-        if (req.method !== 'POST') {
-          res.statusCode = 405;
-          res.end(JSON.stringify({ error: 'Method not allowed' }));
+      server.middlewares.use('/api', async (req, res) => {
+        const name = (req.url || '').split('?')[0].replace(/^\/|\/$/g, '');
+        if (!API_ROUTES.has(name)) {
+          res.statusCode = 404;
+          res.end(JSON.stringify({ error: 'Not found' }));
           return;
         }
 
-        // Read request body
-        let body = '';
-        for await (const chunk of req) {
-          body += chunk;
-        }
+        // Pelengkap yang disediakan Vercel pada req/res
+        res.status = (code) => {
+          res.statusCode = code;
+          return res;
+        };
+        res.json = (data) => {
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.end(JSON.stringify(data));
+        };
 
         try {
-          const { messages } = JSON.parse(body);
-
-          const openaiRes = await fetch('https://api.openai.com/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${apiKey}`,
-            },
-            body: JSON.stringify({
-              model: 'gpt-4o-mini',
-              messages,
-              temperature: 0.7,
-              max_tokens: 1024,
-            }),
-          });
-
-          if (!openaiRes.ok) {
-            const errText = await openaiRes.text();
-            res.statusCode = openaiRes.status;
-            res.setHeader('Content-Type', 'application/json');
-            res.end(JSON.stringify({ error: `OpenAI API error: ${openaiRes.status}`, details: errText }));
-            return;
+          if (req.method === 'POST') {
+            let raw = '';
+            for await (const chunk of req) {
+              raw += chunk;
+              if (raw.length > MAX_BODY_BYTES) return res.status(413).json({ error: 'Payload too large' });
+            }
+            try {
+              req.body = raw ? JSON.parse(raw) : {};
+            } catch {
+              return res.status(400).json({ error: 'JSON tidak valid' });
+            }
           }
-
-          const data = await openaiRes.json();
-          res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify(data));
+          const mod = await server.ssrLoadModule(`/api/${name}.js`);
+          await mod.default(req, res);
         } catch (err) {
-          res.statusCode = 500;
-          res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify({ error: err.message }));
+          console.error(`[api/${name}]`, err);
+          if (!res.headersSent) res.status(500).json({ error: 'Terjadi kesalahan pada server.' });
         }
       });
     },
@@ -65,10 +60,9 @@ function openaiProxyPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), openaiProxyPlugin()],
+  plugins: [react(), apiDevPlugin()],
   server: {
     port: 3000,
     open: false
   }
 });
-

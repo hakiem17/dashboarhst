@@ -35,7 +35,7 @@ ${misiBupatiData.map(m => '- **' + m.misiNo + '**: ' + m.judul + ' — ' + m.tuj
 6. Jika ditanya hal yang tidak ada datanya, katakan "Data ini belum tersedia di portal Satu Data HST" dan sarankan sumber data yang relevan.
 7. Jawab secara ringkas tapi informatif, maksimal 250 kata.`;
 
-export default function AiCopilotModal({ isOpen, onClose }) {
+export default function AiCopilotModal({ isOpen, onClose, onUnauthorized }) {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
@@ -70,9 +70,8 @@ export default function AiCopilotModal({ isOpen, onClose }) {
     setIsLoading(true);
     setError(null);
 
-    // Build message history for OpenAI (system + last 10 messages for context)
+    // Riwayat percakapan (10 pesan terakhir). Instruksi sistem dibentuk di server dari `context`.
     const historyForApi = [
-      { role: 'system', content: SYSTEM_PROMPT },
       ...messages.slice(-10).map(m => ({
         role: m.role,
         content: m.content
@@ -84,8 +83,13 @@ export default function AiCopilotModal({ isOpen, onClose }) {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: historyForApi }),
+        body: JSON.stringify({ context: SYSTEM_PROMPT, messages: historyForApi }),
       });
+
+      if (res.status === 401) {
+        onUnauthorized?.();
+        return;
+      }
 
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));

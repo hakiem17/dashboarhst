@@ -20,13 +20,14 @@ Package manager: **pnpm** (ada `pnpm-lock.yaml`).
 - `src/views/` : satu file per halaman (Home, PetaAdministrasi, DataStrategis, Apbd, Emergency112, ProfilDaerah, Sektoral, Tpid, Misi1-4, Login)
 - `src/components/` : Navbar, Sidebar, AiCopilotModal
 - `src/data/` : GeoJSON batas wilayah dan data mock
-- `api/chat.js` : serverless function Vercel, proxy ke OpenAI agar API key tidak di browser
-- `vite.config.js` : plugin dev yang meniru `/api/chat` saat `pnpm dev`
+- `api/` : serverless function Vercel. `login.js`, `logout.js`, `session.js` (sesi cookie HttpOnly bertanda tangan HMAC), `chat.js` (proxy OpenAI, wajib login, dibatasi laju), `_lib/auth.js` (pustaka bersama)
+- `vite.config.js` : plugin dev yang menjalankan fungsi `api/*` yang sama saat `pnpm dev` (tidak ada duplikasi logika)
+- `scripts/auth-setup.js` : membuat `SESSION_SECRET` dan `AUTH_USERS` (hash scrypt) untuk login
 - `scripts/` : skrip Python untuk konversi shapefile ke GeoJSON
 - `Batas Wilayah/`, `ADMINISTRASI_AR.*` : shapefile sumber batas administrasi
 
 ## Environment (`.env`, tidak di-commit)
-`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `OPENAI_API_KEY` (atau `VITE_OPENAI_API_KEY`).
+`SESSION_SECRET`, `AUTH_USERS` (buat dengan `node scripts/auth-setup.js`), `OPENAI_API_KEY`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`. Contoh ada di `.env.example`; isi yang sama juga harus diset di Environment Variables Vercel.
 Jangan membaca, mencetak, atau meng-commit isi `.env`.
 
 ## Aturan kerja
@@ -37,4 +38,5 @@ Jangan membaca, mencetak, atau meng-commit isi `.env`.
 - Commit dengan format `feat:`, `fix:`, `refactor:`, `style:` seperti riwayat git yang ada.
 
 ## Catatan
-- `isAuthenticated` di `App.jsx` saat ini diinisialisasi `true`, jadi layar login terlewati. Pastikan disengaja sebelum rilis.
+- Login diperiksa server (`/api/session`). Tanpa `SESSION_SECRET` dan `AUTH_USERS` login ditolak (503). Jangan menaruh kredensial atau rahasia di kode klien.
+- `.env` pernah ter-commit di riwayat git (commit `de846ca`, `fb9b536`): kunci yang ada di sana dianggap bocor dan harus dirotasi.

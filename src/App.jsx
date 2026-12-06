@@ -39,13 +39,42 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   // Home memakai tata letak satu layar di monitor besar; halaman lain tetap bisa di-scroll
   const isHomeTab = activeTab === 'home';
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
-  const [currentUser, setCurrentUser] = useState({ username: 'admin', role: 'Administrator' });
+  // Status sesi dari server: 'checking' | 'in' | 'out'
+  const [authState, setAuthState] = useState('checking');
+  const [currentUser, setCurrentUser] = useState(null);
 
   const handleLoginSuccess = (user) => {
     setCurrentUser(user);
-    setIsAuthenticated(true);
+    setAuthState('in');
   };
+
+  const endSession = () => {
+    setCurrentUser(null);
+    setAuthState('out');
+    setIsAiOpen(false);
+    setActiveTab('home');
+  };
+
+  const handleLogout = async () => {
+    await fetch('/api/logout', { method: 'POST' }).catch(() => {});
+    endSession();
+  };
+
+  // Cek sesi ke server saat aplikasi dibuka (cookie HttpOnly, tidak terbaca JavaScript)
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/session')
+      .then((res) => (res.ok ? res.json() : { user: null }))
+      .catch(() => ({ user: null }))
+      .then(({ user }) => {
+        if (cancelled) return;
+        setCurrentUser(user);
+        setAuthState(user ? 'in' : 'out');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (darkMode) {
@@ -97,7 +126,15 @@ export default function App() {
     }
   };
 
-  if (!isAuthenticated) {
+  if (authState === 'checking') {
+    return (
+      <div className="h-screen flex items-center justify-center bg-slate-950 text-slate-400 text-sm" role="status">
+        Memeriksa sesi…
+      </div>
+    );
+  }
+
+  if (authState === 'out') {
     return <LoginView onLoginSuccess={handleLoginSuccess} />;
   }
 
@@ -115,7 +152,7 @@ export default function App() {
         sidebarOpen={sidebarOpen}
         onGoHome={() => setActiveTab('home')}
         currentUser={currentUser}
-        onLogout={() => { setIsAuthenticated(false); setCurrentUser(null); }}
+        onLogout={handleLogout}
       />
 
       {/* Main Body Layout */}
@@ -143,6 +180,7 @@ export default function App() {
       <AiCopilotModal 
         isOpen={isAiOpen}
         onClose={() => setIsAiOpen(false)}
+        onUnauthorized={endSession}
       />
 
     </div>

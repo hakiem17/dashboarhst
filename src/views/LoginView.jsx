@@ -14,11 +14,6 @@ import {
   Map
 } from 'lucide-react';
 
-const CREDENTIALS = [
-  { username: 'admin', password: 'admin2026', role: 'Administrator', label: 'Admin' },
-  { username: 'viewer', password: 'hst2026', role: 'Viewer', label: 'Viewer' },
-];
-
 const STATS = [
   { icon: BarChart3, label: '266.854', sub: 'Penduduk Kab. HST', color: 'text-emerald-400' },
   { icon: Database, label: 'Rp 2,15 T', sub: 'Postur APBD 2026', color: 'text-cyan-400' },
@@ -54,19 +49,22 @@ export default function LoginView({ onLoginSuccess }) {
     setLoading(true);
     setError('');
 
-    // Simulate API latency
-    await new Promise(r => setTimeout(r, 900));
-
-    const matched = CREDENTIALS.find(
-      c => c.username === username.toLowerCase().trim() && c.password === password
-    );
-
-    if (matched) {
-      onLoginSuccess({ username: matched.username, role: matched.role });
-    } else {
-      setError('Username atau password salah. Silakan coba lagi.');
-      setLoading(false);
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.user) {
+        onLoginSuccess(data.user);
+        return;
+      }
+      setError(data.error || 'Gagal masuk. Silakan coba lagi.');
+    } catch {
+      setError('Tidak dapat terhubung ke server. Periksa koneksi Anda.');
     }
+    setLoading(false);
   };
 
   const fmt = (d) => d.toLocaleString('id-ID', {
