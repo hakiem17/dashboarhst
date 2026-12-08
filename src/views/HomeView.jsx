@@ -30,7 +30,7 @@ function useCountUp(target, duration = 1400) {
     let raf;
     const t0 = performance.now();
     const tick = (t) => {
-      const p = Math.min((t - t0) / duration, 1);
+      const p = Math.min(Math.max((t - t0) / duration, 0), 1);
       const eased = 1 - Math.pow(1 - p, 3);
       setVal(target * eased);
       if (p < 1) raf = requestAnimationFrame(tick);

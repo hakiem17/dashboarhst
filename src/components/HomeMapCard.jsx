@@ -274,7 +274,7 @@ export default function HomeMapCard({ wall, darkMode = true, onOpenFullMap }) {
         {/* Kanvas Peta (proporsi ~2:1 sesuai bentuk Kabupaten HST) */}
         <TouchMap
           passive={!wall}
-          className="flex-1 min-w-0 h-[440px] lg:h-[520px] wall:h-auto wall:min-h-0 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 relative"
+          className="flex-none xl:flex-1 min-w-0 h-[440px] lg:h-[520px] wall:h-auto wall:min-h-0 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 relative"
         >
           {loading && (
             <div className="absolute inset-0 z-[550] flex items-center justify-center bg-slate-950/60 text-white text-xs font-semibold gap-2">
@@ -447,8 +447,8 @@ export default function HomeMapCard({ wall, darkMode = true, onOpenFullMap }) {
         </TouchMap>
 
         {/* Panel Samping: Profil Cepat & Layanan Dasar Wilayah Terpilih */}
-        <div className="xl:w-72 shrink-0 flex flex-col justify-between gap-2.5 min-h-0">
-          <div className="space-y-2.5 flex-1 flex flex-col min-h-0 overflow-y-auto">
+        <div className="xl:w-72 shrink-0 flex flex-col justify-between gap-2.5 xl:min-h-0">
+          <div className="space-y-2.5 flex flex-col xl:flex-1 xl:min-h-0 xl:overflow-y-auto">
             {/* Highlight Khusus Desa/Kelurahan saat diklik di peta */}
             {selectedDesa && (
               <div className="p-3 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-400/60 space-y-1.5 shrink-0">
@@ -483,7 +483,7 @@ export default function HomeMapCard({ wall, darkMode = true, onOpenFullMap }) {
             )}
 
             {/* Profil Cepat Kecamatan */}
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3 flex-1 flex flex-col">
+            <div className="p-3.5 [@media(min-width:1600px)_and_(min-height:920px)_and_(max-height:1000px)]:p-3 [@media(min-width:1600px)_and_(min-height:920px)_and_(max-height:1000px)]:space-y-2 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3 flex-1 flex flex-col">
               <div className="flex items-start justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
                 <div className="min-w-0">
                   <span className="inline-block text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
@@ -548,7 +548,7 @@ export default function HomeMapCard({ wall, darkMode = true, onOpenFullMap }) {
               </div>
 
               {/* Porsi Populasi terhadap Total HST */}
-              <div className="space-y-1 text-xs">
+              <div className="[@media(min-width:1600px)_and_(min-height:920px)_and_(max-height:1000px)]:hidden space-y-1 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="text-slate-600 dark:text-slate-400 font-medium">
                     Porsi Penduduk HST ({totalWil} Desa/Kel)
@@ -569,7 +569,7 @@ export default function HomeMapCard({ wall, darkMode = true, onOpenFullMap }) {
               </div>
 
               {/* Ringkasan Potensi Wilayah */}
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-white/80 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
+              <p className="[@media(min-width:1600px)_and_(min-height:920px)_and_(max-height:1000px)]:hidden text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-white/80 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
                 {selectedKec.deskripsi}
               </p>
 
