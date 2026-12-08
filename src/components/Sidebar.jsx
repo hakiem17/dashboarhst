@@ -20,27 +20,14 @@ const MENU_ITEMS = [
   { id: 'home', label: 'Home', short: 'Home', icon: Home, type: 'link' },
   { id: 'profil', label: 'Profil Daerah HST', short: 'Profil', icon: MapPin, type: 'link' },
   {
-    id: 'strategis-parent',
+    id: 'strategis',
     label: 'Data Strategis',
     short: 'Strategis',
     icon: TrendingUp,
-    type: 'parent',
-    subItems: [
-      { id: 'strategis', label: 'Indikator Makro' },
-      { id: 'misi-1', label: 'Misi 1 — Perubahan Sosial Masyarakat' },
-      { id: 'misi-2', label: 'Misi 2 — Perubahan Perekonomian Daerah' },
-      { id: 'misi-3', label: 'Misi 3 — Infrastruktur Pelayanan Publik' },
-      { id: 'misi-4', label: 'Misi 4 — Tata Kelola Pemerintahan' }
-    ]
+    type: 'link',
+    matchIds: ['strategis', 'misi-bupati', 'misi-1', 'misi-2', 'misi-3', 'misi-4']
   },
-  {
-    id: 'sektoral-parent',
-    label: 'Data Sektoral',
-    short: 'Sektoral',
-    icon: Layers,
-    type: 'parent',
-    subItems: [{ id: 'sektoral', label: 'Profil Sektoral OPD' }]
-  },
+  { id: 'sektoral', label: 'Data Sektoral', short: 'Sektoral', icon: Layers, type: 'link' },
   { id: 'peta', label: 'Peta Administrasi', short: 'Peta', icon: Map, type: 'link', badge: 'GIS' },
   {
     id: 'tpid-parent',
@@ -69,13 +56,13 @@ const MENU_ITEMS = [
   { id: 'berita', label: 'Pemantauan Berita', short: 'Berita', icon: Newspaper, type: 'link', badge: 'Live' }
 ];
 
+const isLinkActive = (item, activeTab) =>
+  item.matchIds ? item.matchIds.includes(activeTab) : activeTab === item.id;
 const isParentActive = (item, activeTab) => item.subItems.some((sub) => sub.id === activeTab);
 
 export default function Sidebar({ activeTab, setActiveTab, sidebarOpen, setSidebarOpen, isRail }) {
   // Kelompok yang terbuka di laci (default sama seperti sebelumnya)
   const [openGroups, setOpenGroups] = useState({
-    'strategis-parent': true,
-    'sektoral-parent': false,
     'tpid-parent': false,
     'apbd-parent': true
   });
@@ -117,7 +104,7 @@ export default function Sidebar({ activeTab, setActiveTab, sidebarOpen, setSideb
           <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-1.5">
             {MENU_ITEMS.map((item) => {
               const Icon = item.icon;
-              const active = item.type === 'link' ? activeTab === item.id : isParentActive(item, activeTab);
+              const active = item.type === 'link' ? isLinkActive(item, activeTab) : isParentActive(item, activeTab);
               const flyoutOpen = flyoutId === item.id;
               return (
                 <button
@@ -221,7 +208,7 @@ export default function Sidebar({ activeTab, setActiveTab, sidebarOpen, setSideb
               const Icon = item.icon;
 
               if (item.type === 'link') {
-                const active = activeTab === item.id;
+                const active = isLinkActive(item, activeTab);
                 return (
                   <button
                     key={item.id}
