@@ -105,7 +105,7 @@ export default function App() {
       case 'home':
         return <HomeView onNavigate={setActiveTab} onOpenAiCopilot={() => setIsAiOpen(true)} darkMode={darkMode} activeYear={activeYear} />;
       case 'peta':
-        return <PetaAdministrasiView />;
+        return <PetaAdministrasiView darkMode={darkMode} />;
       case 'misi-1':
         return <Misi1View darkMode={darkMode} onNavigate={setActiveTab} />;
       case 'misi-2':

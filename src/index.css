@@ -137,6 +137,12 @@
   background-color: #09090b !important;
 }
 
+.custom-kec-label,
+.custom-desa-label {
+  background: transparent !important;
+  border: none !important;
+}
+
 /* Glow gradient animations */
 @keyframes pulseGlow {
   0%, 100% { opacity: 0.3; }
@@ -260,11 +266,26 @@
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
+@keyframes marquee-ltr {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
 .animate-marquee {
   animation: marquee 40s linear infinite;
 }
-.animate-marquee:hover {
+.animate-marquee-ltr {
+  animation: marquee-ltr 48s linear infinite;
+}
+.animate-marquee:hover,
+.animate-marquee-ltr:hover,
+.animate-marquee-ltr:focus-within {
   animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-ltr {
+    animation: none;
+  }
 }
 
 /* Light mode dashboard overrides */

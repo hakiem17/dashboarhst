@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { MapContainer, TileLayer, Marker, GeoJSON, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, GeoJSON, Polygon, useMap } from 'react-leaflet';
 import {
   MapPin,
   Users,
@@ -26,9 +26,24 @@ const HST_BOUNDS = [
 ];
 
 const HST_MAX_BOUNDS = [
-  [-2.92, 115.0],
-  [-2.32, 115.96],
+  [-2.82, 115.11],
+  [-2.41, 115.86],
 ];
+
+const WORLD_RING = [
+  [-85, -180],
+  [-85, 180],
+  [85, 180],
+  [85, -180],
+];
+
+function buildHstMaskPositions(kecGeo) {
+  if (!kecGeo?.features?.length) return null;
+  const holes = kecGeo.features
+    .filter((f) => f.geometry?.type === 'Polygon' && f.geometry.coordinates?.[0])
+    .map((f) => f.geometry.coordinates[0].map(([lng, lat]) => [lat, lng]));
+  return [WORLD_RING, ...holes];
+}
 
 // Cache di memori agar perpindahan tab tidak memuat ulang GeoJSON
 let geoCache = null;
@@ -52,19 +67,22 @@ const createKecLabelIcon = (name, isSelected) =>
   L.divIcon({
     className: 'custom-kec-label',
     html: `<div style="
+      display: inline-block;
+      width: max-content;
       background-color: ${isSelected ? '#0284c7' : 'rgba(255, 255, 255, 0.94)'};
       color: ${isSelected ? '#ffffff' : '#0f172a'};
       border: 1.5px solid ${isSelected ? '#0369a1' : '#64748b'};
       font-size: 12px;
       font-weight: 800;
-      padding: 2px 7px;
+      line-height: 1.2;
+      padding: 2px 8px;
       border-radius: 6px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.28);
       white-space: nowrap;
       pointer-events: none;
       transform: translate(-50%, -50%);
     ">${name}</div>`,
-    iconSize: [0, 0],
+    iconSize: null,
     iconAnchor: [0, 0],
   });
 
@@ -72,19 +90,22 @@ const createDesaLabelIcon = (name) =>
   L.divIcon({
     className: 'custom-desa-label',
     html: `<div style="
+      display: inline-block;
+      width: max-content;
       background-color: #059669;
       color: #ffffff;
       border: 1.5px solid #ecfdf5;
       font-size: 12px;
       font-weight: 800;
-      padding: 3px 8px;
+      line-height: 1.2;
+      padding: 3px 9px;
       border-radius: 8px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.35);
       white-space: nowrap;
       pointer-events: none;
       transform: translate(-50%, -50%);
     ">${name}</div>`,
-    iconSize: [0, 0],
+    iconSize: null,
     iconAnchor: [0, 0],
   });
 
@@ -93,15 +114,19 @@ function MapBoundsController({ bounds, fitNonce }) {
   const map = useMap();
   useEffect(() => {
     if (!bounds) return;
-    map.fitBounds(bounds, { padding: [24, 24], maxZoom: 14, animate: true });
+    map.invalidateSize();
+    map.fitBounds(bounds, { padding: [8, 8], maxZoom: 14.5, animate: true });
   }, [map, bounds, fitNonce]);
   return null;
 }
 
-export default function PetaAdministrasiView() {
+export default function PetaAdministrasiView({ darkMode = true }) {
   const [geoData, setGeoData] = useState(geoCache);
   const [loadingGeo, setLoadingGeo] = useState(!geoCache);
   const [geoError, setGeoError] = useState('');
+
+  const maskPositions = useMemo(() => buildHstMaskPositions(geoData?.kecamatan), [geoData]);
+  const maskFill = darkMode ? '#0f172a' : '#e2e8f0';
 
   const [selectedKecamatan, setSelectedKecamatan] = useState(kecamatanList[0]);
   const [selectedDesa, setSelectedDesa] = useState(null);
@@ -390,17 +415,33 @@ export default function PetaAdministrasiView() {
 
           <MapContainer
             bounds={HST_BOUNDS}
-            minZoom={10}
+            minZoom={9.5}
             maxZoom={16}
+            zoomSnap={0}
+            zoomDelta={0.5}
             maxBounds={HST_MAX_BOUNDS}
             maxBoundsViscosity={1.0}
             scrollWheelZoom={true}
-            style={{ width: '100%', height: '100%' }}
+            style={{ width: '100%', height: '100%', background: maskFill }}
             attributionControl={false}
           >
             <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
 
             <MapBoundsController bounds={activeBounds} fitNonce={fitNonce} />
+
+            {/* Masker semi-transparan wilayah luar HST agar kabupaten tetangga tetap terlihat samar */}
+            {maskPositions && (
+              <Polygon
+                positions={maskPositions}
+                interactive={false}
+                pathOptions={{
+                  stroke: false,
+                  fillColor: maskFill,
+                  fillOpacity: darkMode ? 0.56 : 0.46,
+                  fillRule: 'evenodd',
+                }}
+              />
+            )}
 
             {/* Layer 1: Batas 11 Kecamatan Resmi (Batas Wilayah/map.json) */}
             {geoData?.kecamatan && (
@@ -530,6 +571,17 @@ export default function PetaAdministrasiView() {
               />
             )}
           </MapContainer>
+
+          {/* Gradasi transparan radial di tepi peta agar fokus tetap ke HST */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-[350] pointer-events-none"
+            style={{
+              background: darkMode
+                ? 'radial-gradient(ellipse 70% 68% at 50% 50%, transparent 48%, rgba(15, 23, 42, 0.35) 78%, rgba(15, 23, 42, 0.82) 100%)'
+                : 'radial-gradient(ellipse 70% 68% at 50% 50%, transparent 48%, rgba(226, 232, 240, 0.35) 78%, rgba(226, 232, 240, 0.78) 100%)',
+            }}
+          />
 
           {/* Map Overlay Badge */}
           <div className="absolute bottom-4 left-4 z-20 glass-panel px-3 py-2 rounded-xl text-xs text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 shadow-lg pointer-events-none">
